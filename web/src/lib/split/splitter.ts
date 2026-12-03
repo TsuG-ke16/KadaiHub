@@ -12,7 +12,7 @@ const FAMILIES: [Family, RegExp][] = [
   // 「②まで作成したときの画面」などの説明文は設問ではない
   // 「● J2Kad20D「スタックオーバーフロー！」」のように、英数字のID+「題名」で始まる設問(D, C1, A2, S, X など)。
   // 中の①②は、その設問の手順なので、設問の区切りにはしない(丸数字より優先)
-  ["ID「", /^\s*●?\s*[A-Za-z][A-Za-z0-9]*「/],
+  ["ID「", /^\s*[●•・■◆]?\s*[A-Za-z][A-Za-z0-9]*\s*「/],
   ["丸数字", new RegExp(`^\\s*[${CIRCLED}](?!\\s*(まで|の画面|から))`)],
   ["●", /^\s*●\s*\S/],
   ["QN", /^\s*Q\.?\s*(\d+)/i],
@@ -81,7 +81,7 @@ export function splitQuestions(rawLines: string[]): SplitResult {
     }
     const pl = best.name === "ID「" ? "" : parentLabel(start); // IDは単独で一意なので親は付けない
     const head = lines[start].trim();
-    const idLabel = best.name === "ID「" ? head.replace(/^●\s*/, "").match(/^[A-Za-z][A-Za-z0-9]*「[^」]*」?/)?.[0] : undefined;
+    const idLabel = best.name === "ID「" ? head.replace(/^[●•・■◆]\s*/, "").match(/^[A-Za-z][A-Za-z0-9]*\s*「[^」]*」?/)?.[0].replace(/\s+/g, "") : undefined;
     return {
       label: idLabel ?? `${pl ? pl + " " : ""}${head.slice(0, 12)}`,
       body: lines.slice(start, end).join("\n").trim(),

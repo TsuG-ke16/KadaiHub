@@ -1,4 +1,5 @@
 "use client";
+import { itemsToLines } from "./pdf-lines";
 // ブラウザ上で PDF / Word から「行」を取り出す。ファイルはアップロード前にここで解析する。
 
 export async function extractLines(file: File): Promise<string[]> {
@@ -21,17 +22,10 @@ async function pdfLines(buf: ArrayBuffer): Promise<string[]> {
   const out: string[] = [];
   for (let p = 1; p <= pdf.numPages; p++) {
     const content = await (await pdf.getPage(p)).getTextContent();
-    // y座標(近いものは同じ行)でグループ化し、x順に並べて1行にする
-    const rows: { y: number; items: { x: number; s: string }[] }[] = [];
-    for (const it of content.items) {
-      if (!("str" in it) || !it.str) continue;
-      const [, , , , x, y] = it.transform as number[];
-      const row = rows.find((r) => Math.abs(r.y - y) < 3);
-      if (row) row.items.push({ x, s: it.str });
-      else rows.push({ y, items: [{ x, s: it.str }] });
-    }
-    rows.sort((a, b) => b.y - a.y);
-    for (const r of rows) out.push(r.items.sort((a, b) => a.x - b.x).map((i) => i.s).join(" "));
+    const items = content.items.flatMap((it) =>
+      "str" in it && it.str ? [{ str: it.str, x: it.transform[4], y: it.transform[5], width: it.width }] : [],
+    );
+    out.push(...itemsToLines(items));
   }
   return out;
 }
