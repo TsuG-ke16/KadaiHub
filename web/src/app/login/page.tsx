@@ -62,18 +62,18 @@ export default function LoginPage() {
   );
 
   return (
-    <form onSubmit={submit} className="mx-auto mt-16 flex max-w-sm flex-col gap-3 rounded-xl border bg-white p-6 shadow-sm dark:bg-gray-900">
+    <form onSubmit={submit} className="mx-auto mt-16 flex max-w-sm flex-col gap-3 card !p-6">
       <div className="mb-2 text-center">
         <h1 className="text-2xl font-bold">KadaiHub</h1>
         <p className="text-sm text-gray-500">課題を設問ごとに共有して、質問し合おう</p>
       </div>
       {oauthButtons}
       {mode === "up" && (
-        <input className="rounded border p-2 text-black" placeholder="ニックネーム(友達に表示されます)" value={nickname} maxLength={30} required onChange={(e) => setNickname(e.target.value)} />
+        <input className="input" placeholder="ニックネーム(友達に表示されます)" value={nickname} maxLength={30} required onChange={(e) => setNickname(e.target.value)} />
       )}
-      <input className="rounded border p-2 text-black" type="email" placeholder="メールアドレス" value={email} required onChange={(e) => setEmail(e.target.value)} />
-      <input className="rounded border p-2 text-black" type="password" placeholder="パスワード(8文字以上)" value={password} minLength={8} required onChange={(e) => setPassword(e.target.value)} />
-      <button className="rounded bg-indigo-600 p-2.5 font-medium text-white">{mode === "in" ? "ログイン" : "新規登録"}</button>
+      <input className="input" type="email" placeholder="メールアドレス" value={email} required onChange={(e) => setEmail(e.target.value)} />
+      <input className="input" type="password" placeholder="パスワード(8文字以上)" value={password} minLength={8} required onChange={(e) => setPassword(e.target.value)} />
+      <button className="btn-primary !py-2.5">{mode === "in" ? "ログイン" : "新規登録"}</button>
       <button type="button" className="text-sm underline" onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(""); }}>
         {mode === "in" ? "アカウントを作る" : "ログインに戻る"}
       </button>

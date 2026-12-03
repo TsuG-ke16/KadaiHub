@@ -35,11 +35,11 @@ export default function Thread(props: { aiEnabled: boolean; groupId: string; que
   return (
     <section className="flex flex-col gap-3">
       {props.aiEnabled && <div className="flex gap-2">
-        <button onClick={() => ask("hint")} disabled={!!loading} className="rounded border px-3 py-1">💡 {loading === "hint" ? "考え中…" : "ヒントを見る"}</button>
-        <button onClick={() => ask("answer")} disabled={!!loading} className="rounded border px-3 py-1">✅ {loading === "answer" ? "考え中…" : "答えを見る"}</button>
+        <button onClick={() => ask("hint")} disabled={!!loading} className="btn">💡 {loading === "hint" ? "考え中…" : "ヒントを見る"}</button>
+        <button onClick={() => ask("answer")} disabled={!!loading} className="btn">✅ {loading === "answer" ? "考え中…" : "答えを見る"}</button>
       </div>}
       {(["hint", "answer"] as const).map((k) => ai[k] && (
-        <div key={k} className="rounded border-l-4 border-purple-500 bg-purple-50 p-3 text-black">
+        <div key={k} className="rounded-xl border-l-4 border-purple-500 bg-purple-50 p-3 text-gray-900">
           <b>🤖 AI{k === "hint" ? "のヒント" : "の答えと解説"}</b>
           <span className="ml-2 text-xs">間違っている場合があります</span>
           <p className="mt-1 whitespace-pre-wrap">{ai[k]}</p>
@@ -47,9 +47,10 @@ export default function Thread(props: { aiEnabled: boolean; groupId: string; que
       ))}
       {err && <p className="text-sm text-red-600">{err}</p>}
 
+      {props.initialPosts.length === 0 && <p className="rounded-xl bg-white p-4 text-center text-sm text-gray-500">まだ投稿がありません。分からないことを、最初に質問してみましょう。</p>}
       <ul className="flex flex-col gap-2">
         {props.initialPosts.map((p) => (
-          <li key={p.id} className="rounded border bg-white p-3 dark:bg-gray-900">
+          <li key={p.id} className="card">
             <div className="text-xs text-gray-500">{KIND_LABEL[p.kind] ?? p.kind} ・ {p.author_id ? (props.names[p.author_id] ?? "削除済みユーザー") : "AI"} ・ {new Date(p.created_at).toLocaleString("ja-JP")}</div>
             <p className="whitespace-pre-wrap">{p.body}</p>
           </li>
@@ -57,11 +58,11 @@ export default function Thread(props: { aiEnabled: boolean; groupId: string; que
       </ul>
 
       <form onSubmit={post} className="flex flex-col gap-2">
-        <select value={kind} onChange={(e) => setKind(e.target.value as typeof kind)} className="w-32 rounded border p-1 text-black">
+        <select value={kind} onChange={(e) => setKind(e.target.value as typeof kind)} className="input !w-32 !py-1">
           <option value="question">質問</option><option value="answer">回答</option><option value="comment">コメント</option>
         </select>
-        <textarea required maxLength={8000} value={body} onChange={(e) => setBody(e.target.value)} className="h-24 rounded border p-2 text-black" placeholder="質問や回答を書く…" />
-        <button className="self-start rounded bg-indigo-600 px-4 py-2 text-white">投稿</button>
+        <textarea required maxLength={8000} value={body} onChange={(e) => setBody(e.target.value)} className="input h-24" placeholder="質問や回答を書く…" />
+        <button className="btn-primary self-start">投稿</button>
       </form>
     </section>
   );

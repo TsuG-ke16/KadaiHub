@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import DesktopBanner from "@/components/desktop-banner";
+import AppHeader from "@/components/app-header";
 
 export const metadata: Metadata = {
   title: "KadaiHub",
@@ -11,9 +12,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja">
-      <body className="min-h-screen bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100">
+      <body className="min-h-screen">
         <DesktopBanner />
-        <div className="mx-auto max-w-4xl p-4">{children}</div>
+        <AppHeader />
+        <div className="mx-auto max-w-4xl p-4 pb-16">{children}</div>
       </body>
     </html>
   );

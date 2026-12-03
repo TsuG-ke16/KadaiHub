@@ -11,5 +11,5 @@ export default function DoneToggle({ assignmentId, initial, userId }: { assignme
       : await s.from("completions").insert({ assignment_id: assignmentId, user_id: userId });
     if (!error) setDone(!done);
   }
-  return <button onClick={toggle} className={`rounded border px-2 py-1 ${done ? "bg-green-600 text-white" : ""}`}>{done ? "✅ やった" : "やった"}</button>;
+  return <button onClick={toggle} className={done ? "btn-primary !bg-green-600" : "btn"}>{done ? "✅ やった(取り消す)" : "やった!"}</button>;
 }

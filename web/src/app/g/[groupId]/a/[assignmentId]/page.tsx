@@ -20,22 +20,23 @@ export default async function AssignmentPage({ params }: { params: Promise<{ gro
 
   return (
     <main className="flex flex-col gap-4">
-      <Link href={`/g/${groupId}`} className="text-sm text-gray-500">← 一覧</Link>
-      <h1 className="text-2xl font-bold">{a.title}</h1>
-      <div className="flex flex-wrap items-center gap-3 text-sm">
+      <Link href={`/g/${groupId}`} className="text-sm text-gray-500 hover:text-indigo-700">← 一覧</Link>
+      <h1 className="text-2xl font-extrabold">{a.title}</h1>
+      <div className="card flex flex-wrap items-center gap-3 text-sm">
         {a.due_at && <span className="text-red-600">期限 {new Date(a.due_at).toLocaleString("ja-JP")}</span>}
-        {signed.data && <a className="underline" href={signed.data.signedUrl} target="_blank" rel="noreferrer">元ファイルを開く</a>}
+        {signed.data && <a className="btn" href={signed.data.signedUrl} target="_blank" rel="noreferrer">元ファイルを開く</a>}
         <DoneToggle assignmentId={assignmentId} initial={!!done?.length} userId={uid} />
       </div>
-      <ol className="flex flex-col gap-2">
+      <p className="text-sm text-gray-500">設問を選ぶと、質問や回答を書けます。</p>
+      <ol className="flex flex-col gap-3">
         {qs?.map((q) => (
           <li key={q.id}>
-            <Link href={`/g/${groupId}/q/${q.id}`} className="block rounded border bg-white p-3 hover:bg-indigo-50 dark:bg-gray-900">
+            <Link href={`/g/${groupId}/q/${q.id}`} className="card-link">
               <div className="flex justify-between text-sm">
                 <b>{q.label}</b>
                 <span>{q.status === "solved" ? "✅ 解決済み" : `💬 ${n.get(q.id) ?? 0}`}</span>
               </div>
-              <p className="mt-1 line-clamp-2 whitespace-pre-wrap text-sm text-gray-600 dark:text-gray-400">{q.body}</p>
+              <p className="mt-1 line-clamp-2 whitespace-pre-wrap text-sm text-gray-600">{q.body}</p>
             </Link>
           </li>
         ))}
