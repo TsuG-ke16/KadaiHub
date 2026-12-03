@@ -1,0 +1,45 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { createClient } from "@/lib/supabase/server";
+import DoneToggle from "./done-toggle";
+
+export default async function AssignmentPage({ params }: { params: Promise<{ groupId: string; assignmentId: string }> }) {
+  const { groupId, assignmentId } = await params;
+  const supabase = await createClient();
+  const { data: a } = await supabase.from("assignments").select("id,title,due_at,file_path").eq("id", assignmentId).single();
+  if (!a) notFound();
+  const uid = (await supabase.auth.getUser()).data.user!.id;
+  const [{ data: qs }, { data: counts }, { data: done }, signed] = await Promise.all([
+    supabase.from("questions").select("id,label,body,status").eq("assignment_id", assignmentId).order("sort_order"),
+    supabase.from("posts").select("question_id,kind").eq("group_id", groupId),
+    supabase.from("completions").select("assignment_id").eq("assignment_id", assignmentId).eq("user_id", uid),
+    a.file_path ? supabase.storage.from("assignments").createSignedUrl(a.file_path, 300) : Promise.resolve({ data: null }),
+  ]);
+  const n = new Map<string, number>();
+  counts?.forEach((p) => p.kind !== "ai" && n.set(p.question_id, (n.get(p.question_id) ?? 0) + 1));
+
+  return (
+    <main className="flex flex-col gap-4">
+      <Link href={`/g/${groupId}`} className="text-sm text-gray-500">← 一覧</Link>
+      <h1 className="text-2xl font-bold">{a.title}</h1>
+      <div className="flex flex-wrap items-center gap-3 text-sm">
+        {a.due_at && <span className="text-red-600">期限 {new Date(a.due_at).toLocaleString("ja-JP")}</span>}
+        {signed.data && <a className="underline" href={signed.data.signedUrl} target="_blank" rel="noreferrer">元ファイルを開く</a>}
+        <DoneToggle assignmentId={assignmentId} initial={!!done?.length} userId={uid} />
+      </div>
+      <ol className="flex flex-col gap-2">
+        {qs?.map((q) => (
+          <li key={q.id}>
+            <Link href={`/g/${groupId}/q/${q.id}`} className="block rounded border bg-white p-3 hover:bg-indigo-50 dark:bg-gray-900">
+              <div className="flex justify-between text-sm">
+                <b>{q.label}</b>
+                <span>{q.status === "solved" ? "✅ 解決済み" : `💬 ${n.get(q.id) ?? 0}`}</span>
+              </div>
+              <p className="mt-1 line-clamp-2 whitespace-pre-wrap text-sm text-gray-600 dark:text-gray-400">{q.body}</p>
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </main>
+  );
+}
