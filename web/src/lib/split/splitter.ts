@@ -5,6 +5,10 @@ const CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳";
 
 export type Family = "問N" | "課題N" | "ID「" | "丸数字" | "●" | "QN" | "(N)" | "N.";
 
+// ID「: 数字を含む英数字のID(J2Kad20D, C1, JKad24D1 など)の直後に「題名」。
+// 「・WIN「勝ち」」のような、数字のない単語+「」(箇条書きの引用)は設問にしない。先頭の記号は ● のみ許可
+const ID_HEAD = /^\s*●?\s*(?=[A-Za-z0-9]*\d)[A-Za-z][A-Za-z0-9]*\s*「/;
+
 // 優先順位つき(同数のときは前にあるものを採用)
 const FAMILIES: [Family, RegExp][] = [
   ["問N", /^\s*(大?問)\s*(\d+)/],
@@ -12,7 +16,7 @@ const FAMILIES: [Family, RegExp][] = [
   // 「②まで作成したときの画面」などの説明文は設問ではない
   // 「● J2Kad20D「スタックオーバーフロー！」」のように、英数字のID+「題名」で始まる設問(D, C1, A2, S, X など)。
   // 中の①②は、その設問の手順なので、設問の区切りにはしない(丸数字より優先)
-  ["ID「", /^\s*[●•・■◆]?\s*[A-Za-z][A-Za-z0-9]*\s*「/],
+  ["ID「", ID_HEAD],
   ["丸数字", new RegExp(`^\\s*[${CIRCLED}](?!\\s*(まで|の画面|から))`)],
   ["●", /^\s*●\s*\S/],
   ["QN", /^\s*Q\.?\s*(\d+)/i],
@@ -81,7 +85,7 @@ export function splitQuestions(rawLines: string[]): SplitResult {
     }
     const pl = best.name === "ID「" ? "" : parentLabel(start); // IDは単独で一意なので親は付けない
     const head = lines[start].trim();
-    const idLabel = best.name === "ID「" ? head.replace(/^[●•・■◆]\s*/, "").match(/^[A-Za-z][A-Za-z0-9]*\s*「[^」]*」?/)?.[0].replace(/\s+/g, "") : undefined;
+    const idLabel = best.name === "ID「" ? head.replace(/^●\s*/, "").match(/^[A-Za-z][A-Za-z0-9]*\s*「[^」]*」?/)?.[0].replace(/\s+/g, "") : undefined;
     return {
       label: idLabel ?? `${pl ? pl + " " : ""}${head.slice(0, 12)}`,
       body: lines.slice(start, end).join("\n").trim(),

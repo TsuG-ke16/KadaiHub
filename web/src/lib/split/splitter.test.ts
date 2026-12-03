@@ -81,4 +81,19 @@ describe("splitQuestions", () => {
     expect(r.questions[0].body).not.toContain("課題－②");
     expect(r.questions[2].body).not.toContain("B2");
   });
+
+  it("「・WIN「勝ち」」のような数字なしの箇条書きは設問にしない", () => {
+    const r = splitQuestions([
+      "● J2Kad12S1「じゃんけん（列挙型Resultの導入）」",
+      "① 列挙型 Result を作れ",
+      "・WIN「あなたの勝ちです！」",
+      "・LOSE「あなたの負けです！」",
+      "・DRAW「引き分けです！」",
+      "● J2Kad12S2「じゃんけん（列挙型Handの導入）」",
+      "① 列挙型 Hand を作れ",
+    ]);
+    expect(r.family).toBe("ID「");
+    expect(r.questions.map((q) => q.label)).toEqual(["J2Kad12S1「じゃんけん（列挙型Resultの導入）」", "J2Kad12S2「じゃんけん（列挙型Handの導入）」"]);
+    expect(r.questions[0].body).toContain("・DRAW「引き分けです！」");
+  });
 });

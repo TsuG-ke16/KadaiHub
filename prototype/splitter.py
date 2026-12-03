@@ -11,7 +11,7 @@ FAMILIES = {
     "問N":   re.compile(r"^\s*(大?問)\s*(\d+)"),
     "課題N": re.compile(r"^\s*(課題)\s*[-－ー‐]?\s*(\d+|[%s])" % CIRCLED),
     # 「● J2Kad20D「題名」」: 英数字IDの設問(D, C1, A2, S, X…)。中の①②は手順なので丸数字より優先
-    "ID「":   re.compile(r"^\s*●?\s*[A-Za-z][A-Za-z0-9]*「"),
+    "ID「":   re.compile(r"^\s*●?\s*(?=[A-Za-z0-9]*\d)[A-Za-z][A-Za-z0-9]*\s*「"),
     # 「②まで作成したときの画面」等の説明文は設問ではない
     "丸数字": re.compile(r"^\s*([%s])(?!\s*(まで|の画面|から))" % CIRCLED),
     "●":     re.compile(r"^\s*●\s*\S"),
