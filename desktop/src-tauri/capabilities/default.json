@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "ウィンドウ自体には権限を与えない。ショートカット・トレイ・自動起動はRust側で処理し、読み込むWebページ(外部URL)からは一切呼べない。",
+  "windows": ["main"],
+  "permissions": []
+}
