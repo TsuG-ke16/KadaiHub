@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getClaims } from "@/lib/supabase/server";
+import Landing from "@/components/landing";
 import GroupForms from "./group-forms";
 import DeadlineReminder, { type Upcoming } from "@/components/deadline-reminder";
 import { ClockIcon } from "@/components/icons";
@@ -15,18 +16,19 @@ function remain(iso: string, now: number) {
 
 export default async function Home() {
   const supabase = await createClient();
-  const { data: groups } = await supabase.from("groups").select("id,name").order("created_at");
-  const has = !!groups?.length;
+  const uid = (await getClaims(supabase))?.id;
+  if (!uid) return <Landing />; // ログイン前は、サービスの紹介を見せる
 
-  // 期限が近い(7日以内、または直近で過ぎた)未完了の課題
-  const { data: userData } = await supabase.auth.getUser();
+  // 順番待ちにせず、同時に取得する。期限が近い(7日以内、または直近で過ぎた)未完了の課題も出す
   const now = currentTime();
-  const [{ data: due }, { data: done }, { data: courses }] = await Promise.all([
+  const [{ data: groups }, { data: due }, { data: done }, { data: courses }] = await Promise.all([
+    supabase.from("groups").select("id,name").order("created_at"),
     supabase.from("assignments").select("id,group_id,title,due_at,course_id")
       .gte("due_at", new Date(now - 24 * 3600000).toISOString()).lte("due_at", new Date(now + 7 * 86400000).toISOString()).order("due_at").limit(30),
-    supabase.from("completions").select("assignment_id").eq("user_id", userData.user!.id),
+    supabase.from("completions").select("assignment_id").eq("user_id", uid),
     supabase.from("courses").select("id,name"),
   ]);
+  const has = !!groups?.length;
   const doneSet = new Set(done?.map((d) => d.assignment_id));
   const cname = new Map(courses?.map((c) => [c.id, c.name as string]));
   const upcoming: Upcoming[] = (due ?? []).filter((a) => !doneSet.has(a.id))

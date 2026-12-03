@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 import { extractLines } from "@/lib/split/extract";
 import { splitQuestions, type Question } from "@/lib/split/splitter";
 import { announce } from "@/lib/push-client";
+import { fromJstInput } from "@/lib/datetime";
 
 type Course = { id: string; name: string };
 const NEW = "__new__";
@@ -98,7 +99,7 @@ export default function UploadPage() {
       if (up.error) throw up.error;
       const { data: a, error } = await supabase.from("assignments").insert({
         group_id: groupId, course_id: cid, title: title.trim(), uploaded_by: uid, file_path: path,
-        due_at: due ? new Date(due).toISOString() : null,
+        due_at: due ? fromJstInput(due) : null,
       }).select("id").single();
       if (error) throw error;
       const { error: qe } = await supabase.from("questions").insert(

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, requireUserId } from "@/lib/supabase/server";
+import { formatShort } from "@/lib/datetime";
 import CopyButton from "@/components/copy-button";
 import { FileIcon, SettingsIcon, UploadIcon } from "@/components/icons";
 
-type Props = { params: Promise<{ groupId: string }>; searchParams: Promise<{ view?: string; course?: string }> };
+type Props = { params: Promise<{ groupId: string }>; searchParams: Promise<{ view?: string; course?: string; q?: string }> };
 
 const VIEWS = [
   ["latest", "最新順"],
@@ -13,26 +14,35 @@ const VIEWS = [
 ] as const;
 
 const isPast = (iso: string | null) => !!iso && new Date(iso).getTime() < Date.now();
+// 検索語は、PostgREST の絞り込み式を壊す記号を取り除いて使う
+const cleanQuery = (s: string) => s.replace(/[%_,()*\\"'`]/g, " ").trim().slice(0, 50);
 
 export default async function GroupPage({ params, searchParams }: Props) {
   const { groupId } = await params;
-  const { view = "latest", course } = await searchParams;
+  const { view = "latest", course, q: rawQ = "" } = await searchParams;
+  const q = cleanQuery(rawQ);
   const supabase = await createClient();
-  const { data: group } = await supabase.from("groups").select("id,name").eq("id", groupId).single();
-  if (!group) notFound();
 
-  const { data: userData } = await supabase.auth.getUser();
-  const [{ data: courses }, { data: done }, { data: invite }, { count: memberCount }] = await Promise.all([
+  // 認証の確認とデータの取得は、順番待ちにせず同時に行う(Supabaseは東京にあるので、往復の回数がそのまま待ち時間になる)
+  const uid = await requireUserId(supabase);
+  let aq = supabase.from("assignments").select("id,title,due_at,course_id,created_at").eq("group_id", groupId);
+  if (view === "course" && course) aq = aq.eq("course_id", course);
+  if (q) {
+    const { data: hit } = await supabase.from("questions").select("assignment_id").eq("group_id", groupId).or(`label.ilike.%${q}%,body.ilike.%${q}%`).limit(200);
+    const ids = [...new Set((hit ?? []).map((h) => h.assignment_id))];
+    aq = aq.or(ids.length ? `title.ilike.%${q}%,id.in.(${ids.join(",")})` : `title.ilike.%${q}%`);
+  }
+  aq = view === "due" ? aq.not("due_at", "is", null).order("due_at") : aq.order("created_at", { ascending: false });
+
+  const [{ data: group }, { data: courses }, { data: done }, { data: invite }, { count: memberCount }, { data: assignments }] = await Promise.all([
+    supabase.from("groups").select("id,name").eq("id", groupId).single(),
     supabase.from("courses").select("id,name,color").eq("group_id", groupId).eq("archived", false).order("created_at"),
-    supabase.from("completions").select("assignment_id").eq("user_id", userData.user!.id),
+    supabase.from("completions").select("assignment_id").eq("user_id", uid),
     supabase.from("invite_codes").select("code").eq("group_id", groupId).eq("revoked", false).limit(1), // 管理者のみ取得可(RLS)
     supabase.from("group_members").select("user_id", { count: "exact", head: true }).eq("group_id", groupId),
+    aq.limit(100),
   ]);
-
-  let q = supabase.from("assignments").select("id,title,due_at,course_id,created_at").eq("group_id", groupId);
-  if (view === "course" && course) q = q.eq("course_id", course);
-  q = view === "due" ? q.not("due_at", "is", null).order("due_at") : q.order("created_at", { ascending: false });
-  const { data: assignments } = await q.limit(100);
+  if (!group) notFound();
 
   const doneSet = new Set(done?.map((d) => d.assignment_id));
   const courseMap = new Map(courses?.map((c) => [c.id, c]));
@@ -65,6 +75,14 @@ export default async function GroupPage({ params, searchParams }: Props) {
         </div>
       )}
 
+      <form action={`/g/${groupId}`} className="flex gap-2" role="search">
+        <input type="hidden" name="view" value={view} />
+        {view === "course" && course && <input type="hidden" name="course" value={course} />}
+        <input name="q" defaultValue={rawQ} className="input" placeholder="課題名や設問の文言で検索" maxLength={50} aria-label="課題を検索" />
+        <button className="btn shrink-0">検索</button>
+        {q && <Link href={`/g/${groupId}?view=${view}`} className="btn shrink-0">クリア</Link>}
+      </form>
+
       <nav className="flex gap-2 text-sm" aria-label="表示の切り替え">
         {VIEWS.map(([v, label]) => (
           <Link key={v} href={`/g/${groupId}?view=${v}`} className={`chip ${view === v ? "border-indigo-600 bg-indigo-600 text-white" : "border-gray-300 bg-white hover:border-indigo-400"}`}>{label}</Link>
@@ -91,7 +109,7 @@ export default async function GroupPage({ params, searchParams }: Props) {
                 </span>
                 {a.due_at && (
                   <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${isPast(a.due_at) ? "bg-gray-100 text-gray-400" : "bg-red-50 text-red-700"}`}>
-                    期限 {new Date(a.due_at).toLocaleString("ja-JP", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}
+                    期限 {formatShort(a.due_at)}
                   </span>
                 )}
               </Link>
@@ -103,7 +121,9 @@ export default async function GroupPage({ params, searchParams }: Props) {
       {!assignments?.length && (
         <section className="card text-center">
           <FileIcon size={32} className="mx-auto text-gray-400" />
-          <p className="mt-2 font-bold">{view === "due" ? "期限付きの課題はまだありません" : "課題はまだありません"}</p>
+          <p className="mt-2 font-bold">{q ? `「${q}」に合う課題は見つかりませんでした` : view === "due" ? "期限付きの課題はまだありません" : "課題はまだありません"}</p>
+          {!q && (
+            <>
           <ol className="mx-auto mt-3 max-w-sm list-decimal pl-5 text-left text-sm text-gray-600">
             <li>「課題をアップロード」で PDF か Word を選ぶ</li>
             <li>設問の分け方を確認して公開する</li>
@@ -111,6 +131,8 @@ export default async function GroupPage({ params, searchParams }: Props) {
           </ol>
           <Link href={`/g/${groupId}/upload`} className="btn-primary mt-4">課題をアップロード</Link>
           <p className="mt-3 text-xs"><Link href="/help" className="text-indigo-700 underline">使い方を見る</Link></p>
+            </>
+          )}
         </section>
       )}
     </main>

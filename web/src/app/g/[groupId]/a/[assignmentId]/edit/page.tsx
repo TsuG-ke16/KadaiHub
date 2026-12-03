@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, requireUserId } from "@/lib/supabase/server";
 import EditForm from "./edit-form";
 
 export default async function EditPage({ params }: { params: Promise<{ groupId: string; assignmentId: string }> }) {
@@ -8,7 +8,7 @@ export default async function EditPage({ params }: { params: Promise<{ groupId: 
   const supabase = await createClient();
   const { data: a } = await supabase.from("assignments").select("id,title,due_at,course_id,uploaded_by,groups(created_by)").eq("id", assignmentId).single();
   if (!a) notFound();
-  const uid = (await supabase.auth.getUser()).data.user!.id;
+  const uid = await requireUserId(supabase);
   const g = a.groups as unknown as { created_by: string } | { created_by: string }[] | null;
   const ownerId = Array.isArray(g) ? g[0]?.created_by : g?.created_by;
   if (a.uploaded_by !== uid && ownerId !== uid) redirect(`/g/${groupId}/a/${assignmentId}`);

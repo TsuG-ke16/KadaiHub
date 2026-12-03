@@ -18,9 +18,10 @@ export async function proxy(request: NextRequest) {
       },
     },
   );
-  const { data } = await supabase.auth.getUser();
+  const { data } = await supabase.auth.getClaims();
+  const signedIn = !!data?.claims?.sub;
   const publicPaths = ["/login", "/signup", "/forgot-password", "/terms", "/privacy", "/help"];
-  if (!data.user && !publicPaths.some((p) => request.nextUrl.pathname === p || request.nextUrl.pathname.startsWith(p + "/")) &&
+  if (!signedIn && request.nextUrl.pathname !== "/" && !publicPaths.some((p) => request.nextUrl.pathname === p || request.nextUrl.pathname.startsWith(p + "/")) &&
     !request.nextUrl.pathname.startsWith("/auth/") &&
     !request.nextUrl.pathname.startsWith("/api/cron/")) { // Cron はシークレットで別途認証する
     const url = request.nextUrl.clone();

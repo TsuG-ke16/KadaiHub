@@ -2,14 +2,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { fromJstInput, toJstInput } from "@/lib/datetime";
 
-// ISO → <input type="datetime-local"> の値(端末のローカル時刻)
-function toLocal(iso: string | null) {
-  if (!iso) return "";
-  const d = new Date(iso);
-  d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
-  return d.toISOString().slice(0, 16);
-}
 
 export default function EditForm({ groupId, assignmentId, initial, courses }: {
   groupId: string; assignmentId: string;
@@ -18,14 +12,14 @@ export default function EditForm({ groupId, assignmentId, initial, courses }: {
 }) {
   const router = useRouter();
   const [title, setTitle] = useState(initial.title);
-  const [due, setDue] = useState(toLocal(initial.dueAt));
+  const [due, setDue] = useState(toJstInput(initial.dueAt));
   const [courseId, setCourseId] = useState(initial.courseId);
   const [msg, setMsg] = useState("");
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
     const { error } = await createClient().from("assignments")
-      .update({ title: title.trim(), due_at: due ? new Date(due).toISOString() : null, course_id: courseId })
+      .update({ title: title.trim(), due_at: due ? fromJstInput(due) : null, course_id: courseId })
       .eq("id", assignmentId);
     if (error) return setMsg(error.message);
     router.replace(`/g/${groupId}/a/${assignmentId}`);
@@ -53,7 +47,7 @@ export default function EditForm({ groupId, assignmentId, initial, courses }: {
         </select>
       </div>
       <div>
-        <label className="label" htmlFor="d">提出期限</label>
+        <label className="label" htmlFor="d">提出期限(日本時間)</label>
         <div className="flex gap-2">
           <input id="d" type="datetime-local" className="input !w-auto" value={due} onChange={(e) => setDue(e.target.value)} />
           {due && <button type="button" className="btn" onClick={() => setDue("")}>期限なしにする</button>}

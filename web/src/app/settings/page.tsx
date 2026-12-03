@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, getClaims } from "@/lib/supabase/server";
 import { mailConfigured } from "@/lib/mail";
 import NotifyForm from "./notify-form";
 import LiveSettings from "./live-settings";
@@ -7,8 +7,9 @@ import PushSettings from "./push-settings";
 
 export default async function SettingsPage() {
   const supabase = await createClient();
-  const { data: u } = await supabase.auth.getUser();
-  const { data: s } = await supabase.from("notification_settings").select("email_enabled,remind_days").eq("user_id", u.user!.id).maybeSingle();
+  const u = await getClaims(supabase);
+  if (!u) return null;
+  const { data: s } = await supabase.from("notification_settings").select("email_enabled,remind_days").eq("user_id", u.id).maybeSingle();
   return (
     <main className="flex flex-col gap-5">
       <header>
@@ -18,8 +19,8 @@ export default async function SettingsPage() {
       <LiveSettings />
       <PushSettings />
       <NotifyForm
-        userId={u.user!.id}
-        email={u.user!.email ?? ""}
+        userId={u.id}
+        email={u.email}
         initial={{ enabled: s?.email_enabled ?? false, days: s?.remind_days ?? 1 }}
         mailReady={mailConfigured()}
       />

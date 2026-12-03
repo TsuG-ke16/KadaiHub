@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, requireUserId } from "@/lib/supabase/server";
 import MemberActions from "./member-actions";
 
 export default async function SettingsPage({ params }: { params: Promise<{ groupId: string }> }) {
@@ -8,8 +8,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ group
   const supabase = await createClient();
   const { data: group } = await supabase.from("groups").select("id,name,created_by").eq("id", groupId).single();
   if (!group) notFound();
-  const { data: userData } = await supabase.auth.getUser();
-  const me = userData.user!.id;
+  const me = await requireUserId(supabase);
   const { data: members } = await supabase.from("group_members").select("user_id").eq("group_id", groupId).order("joined_at");
   const ids = (members ?? []).map((m) => m.user_id as string);
   const { data: profiles } = await supabase.from("profiles").select("id,nickname").in("id", ids);
