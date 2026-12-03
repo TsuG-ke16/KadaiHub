@@ -14,6 +14,7 @@ export default async function AppHeader() {
         </Link>
         <nav className="flex items-center gap-4 text-sm">
           <Link href="/help" className="text-gray-600 hover:text-indigo-700">使い方</Link>
+          {data.user && <Link href="/settings" className="text-gray-600 hover:text-indigo-700">通知設定</Link>}
           {data.user && <LogoutButton />}
         </nav>
       </div>

@@ -6,9 +6,12 @@ import DoneToggle from "./done-toggle";
 export default async function AssignmentPage({ params }: { params: Promise<{ groupId: string; assignmentId: string }> }) {
   const { groupId, assignmentId } = await params;
   const supabase = await createClient();
-  const { data: a } = await supabase.from("assignments").select("id,title,due_at,file_path").eq("id", assignmentId).single();
+  const { data: a } = await supabase.from("assignments").select("id,title,due_at,file_path,uploaded_by,groups(created_by)").eq("id", assignmentId).single();
   if (!a) notFound();
   const uid = (await supabase.auth.getUser()).data.user!.id;
+  const g = a.groups as unknown as { created_by: string } | { created_by: string }[] | null;
+  const ownerId = Array.isArray(g) ? g[0]?.created_by : g?.created_by;
+  const canEdit = a.uploaded_by === uid || ownerId === uid;
   const [{ data: qs }, { data: counts }, { data: done }, signed] = await Promise.all([
     supabase.from("questions").select("id,label,body,status").eq("assignment_id", assignmentId).order("sort_order"),
     supabase.from("posts").select("question_id,kind").eq("group_id", groupId),
@@ -25,6 +28,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ gro
       <div className="card flex flex-wrap items-center gap-3 text-sm">
         {a.due_at && <span className="text-red-600">期限 {new Date(a.due_at).toLocaleString("ja-JP")}</span>}
         {signed.data && <a className="btn" href={signed.data.signedUrl} target="_blank" rel="noreferrer">元ファイルを開く</a>}
+        {canEdit && <Link href={`/g/${groupId}/a/${assignmentId}/edit`} className="btn">✏️ 編集</Link>}
         <DoneToggle assignmentId={assignmentId} initial={!!done?.length} userId={uid} />
       </div>
       <p className="text-sm text-gray-500">設問を選ぶと、質問や回答を書けます。</p>

@@ -19,6 +19,13 @@ export default function MemberActions({ groupId, groupName, ownerId, meId, membe
     router.refresh();
   }
 
+  async function transfer(m: Member) {
+    if (!window.confirm(`オーナーを ${m.nickname} さんに譲りますか？あなたは一般メンバーになり、メンバーの管理やグループの削除ができなくなります。`)) return;
+    const { error } = await createClient().rpc("transfer_ownership", { gid: groupId, new_owner: m.userId });
+    if (error) return setMsg(error.message);
+    router.refresh();
+  }
+
   async function leave() {
     if (!window.confirm("このグループから抜けますか？")) return;
     const { error } = await createClient().from("group_members").delete().eq("group_id", groupId).eq("user_id", meId);
@@ -55,7 +62,10 @@ export default function MemberActions({ groupId, groupName, ownerId, meId, membe
                 {m.userId === meId && <span className="text-xs text-gray-400">(あなた)</span>}
               </span>
               {isOwner && m.userId !== meId && (
-                <button className="btn !px-3 !py-1 text-xs !text-rose-600 hover:!bg-rose-50" onClick={() => kick(m)}>外す</button>
+                <span className="flex gap-2">
+                  <button className="btn !px-3 !py-1 text-xs" onClick={() => transfer(m)}>オーナーを譲る</button>
+                  <button className="btn !px-3 !py-1 text-xs !text-rose-600 hover:!bg-rose-50" onClick={() => kick(m)}>外す</button>
+                </span>
               )}
             </li>
           ))}
