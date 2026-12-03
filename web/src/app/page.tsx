@@ -11,7 +11,7 @@ function remain(iso: string, now: number) {
   const ms = new Date(iso).getTime() - now;
   if (ms < 0) return "期限切れ";
   const h = ms / 3600000;
-  return h < 1 ? "あと1時間以内" : h < 24 ? `あと${Math.floor(h)}時間` : `あと${Math.floor(h / 24)}日`;
+  return h < 1 ? "あと1時間以内" : h < 24 ? `あと${Math.ceil(h)}時間` : `あと${Math.ceil(h / 24)}日`;
 }
 
 export default async function Home() {

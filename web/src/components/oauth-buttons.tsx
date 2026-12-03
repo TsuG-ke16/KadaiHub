@@ -14,7 +14,7 @@ export default function OAuthButtons({ verb, onError }: { verb: "ログイン" |
 
   async function go(provider: string) {
     if (isDesktop) { location.assign(new URL(`/auth/desktop-start?provider=${provider}`, location.origin).href); return; }
-    const { error } = await createClient().auth.signInWithOAuth({ provider: provider as "google", options: { redirectTo: `${location.origin}/auth/callback` } });
+    const { error } = await createClient().auth.signInWithOAuth({ provider: provider as "google", options: { redirectTo: `${location.origin}/auth/callback`, queryParams: { prompt: "select_account" } } });
     if (error) onError("ログインを開始できませんでした。もう一度お試しください。");
   }
 

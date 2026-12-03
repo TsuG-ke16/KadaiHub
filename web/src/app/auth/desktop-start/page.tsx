@@ -10,7 +10,7 @@ export default function DesktopStart() {
     // コールバックでデスクトップ向けの戻り方に切り替えるための目印(10分で消える)
     document.cookie = "kh_desktop=1; path=/; max-age=600; samesite=lax; secure";
     createClient().auth
-      .signInWithOAuth({ provider: provider as "google", options: { redirectTo: `${location.origin}/auth/callback` } })
+      .signInWithOAuth({ provider: provider as "google", options: { redirectTo: `${location.origin}/auth/callback`, queryParams: { prompt: "select_account" } } })
       .then(({ error }) => error && setErr(error.message));
   }, []);
   return (

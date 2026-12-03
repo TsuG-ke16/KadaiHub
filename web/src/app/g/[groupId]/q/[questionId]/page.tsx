@@ -25,7 +25,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ group
       <p className="card whitespace-pre-wrap">{q.body}</p>
       <Thread
         aiEnabled={!!process.env.ANTHROPIC_API_KEY && !!process.env.SUPABASE_SERVICE_ROLE_KEY}
-        groupId={groupId} questionId={questionId} userId={uid} canModerate={me?.role === "admin"}
+        groupId={groupId} questionId={questionId} userId={uid} canModerate={me?.role === "admin"} status={q.status}
         names={names} initialPosts={posts ?? []}
       />
     </main>

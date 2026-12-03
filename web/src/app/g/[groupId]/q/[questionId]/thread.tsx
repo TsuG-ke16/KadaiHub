@@ -8,7 +8,7 @@ type Post = { id: string; author_id: string | null; kind: string; body: string; 
 type Kind = "question" | "answer" | "comment";
 const KIND_LABEL: Record<string, string> = { question: "質問", answer: "回答", comment: "コメント" };
 
-export default function Thread(props: { aiEnabled: boolean; groupId: string; questionId: string; userId: string; canModerate: boolean; names: Record<string, string>; initialPosts: Post[] }) {
+export default function Thread(props: { aiEnabled: boolean; groupId: string; questionId: string; userId: string; canModerate: boolean; status: string; names: Record<string, string>; initialPosts: Post[] }) {
   const [supabase] = useState(() => createClient());
   const [posts, setPosts] = useState<Post[]>(props.initialPosts);
   const [names, setNames] = useState(props.names);
@@ -18,6 +18,7 @@ export default function Thread(props: { aiEnabled: boolean; groupId: string; que
   const sendingRef = useRef(false); // state は反映が遅れるので、二重送信の防止には ref を使う
   const [notice, setNotice] = useState("");
   const [err, setErr] = useState("");
+  const [solved, setSolved] = useState(props.status === "solved");
   const [editing, setEditing] = useState<{ id: string; body: string } | null>(null);
   // AIの結果は、ボタンを押したときだけ表示する(自動表示しない)
   const [ai, setAi] = useState<{ hint?: string; answer?: string }>({});
@@ -96,6 +97,14 @@ export default function Thread(props: { aiEnabled: boolean; groupId: string; que
     flash("削除しました");
   }
 
+  async function toggleSolved() {
+    const next = !solved;
+    setSolved(next); setErr("");
+    const { error } = await supabase.from("questions").update({ status: next ? "solved" : "open" }).eq("id", props.questionId);
+    if (error) { setSolved(!next); return setErr("状態を変更できませんでした。もう一度お試しください。"); }
+    flash(next ? "解決済みにしました" : "未解決に戻しました");
+  }
+
   async function ask(k: "hint" | "answer") {
     setLoading(k); setErr("");
     const res = await fetch("/api/ai", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ questionId: props.questionId, kind: k }) });
@@ -107,6 +116,10 @@ export default function Thread(props: { aiEnabled: boolean; groupId: string; que
 
   return (
     <section className="flex flex-col gap-3">
+      <div className="flex items-center gap-3">
+        {solved && <span className="rounded bg-green-50 px-2 py-0.5 text-sm font-medium text-green-700">解決済み</span>}
+        <button type="button" onClick={toggleSolved} className="btn">{solved ? "未解決に戻す" : "解決済みにする"}</button>
+      </div>
       {props.aiEnabled && <div className="flex gap-2">
         <button onClick={() => ask("hint")} disabled={!!loading} className="btn">{loading === "hint" ? "考え中…" : "ヒントを見る"}</button>
         <button onClick={() => ask("answer")} disabled={!!loading} className="btn">{loading === "answer" ? "考え中…" : "答えを見る"}</button>
