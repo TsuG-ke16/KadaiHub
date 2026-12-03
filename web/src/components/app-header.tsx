@@ -8,7 +8,7 @@ export default async function AppHeader() {
   const user = await getClaims(supabase);
   const nickname = user ? (await supabase.from("profiles").select("nickname").eq("id", user.id).maybeSingle()).data?.nickname ?? user.email ?? "" : "";
   return (
-    <header className="glass sticky top-2 z-30 mx-2 mt-2 rounded-2xl sm:mx-auto sm:max-w-4xl">
+    <header className="glass sticky top-2 z-30 mx-2 mt-2 w-auto rounded-2xl sm:mx-auto sm:w-full sm:max-w-4xl">
       <div className="flex items-center justify-between px-4 py-2.5">
         <Link href="/" className="flex items-center gap-2 text-lg font-bold">
           <Logo size={30} />

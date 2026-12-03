@@ -9,6 +9,9 @@ import PwaRegister from "@/components/pwa-register";
 export const metadata: Metadata = {
   title: "KadaiHub",
   description: "課題を設問ごとに共有して、質問し合うアプリ",
+  metadataBase: new URL("https://kadaihub.vercel.app"),
+  openGraph: { title: "KadaiHub", description: "課題を設問ごとに共有して、質問し合うアプリ", siteName: "KadaiHub", locale: "ja_JP", type: "website" },
+  twitter: { card: "summary_large_image" },
   robots: { index: false, follow: false },
 };
 
