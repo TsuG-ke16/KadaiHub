@@ -49,7 +49,7 @@ export default function LoginPage() {
     <>
       <div className="flex flex-col gap-2">
         {PROVIDERS.map((p) => (
-          <button key={p} type="button" onClick={() => oauth(p)} className="flex items-center justify-center gap-2 rounded border border-gray-300 bg-white p-2.5 font-medium text-gray-800 hover:bg-gray-50">
+          <button key={p} type="button" onClick={() => oauth(p)} className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white p-2.5 font-medium text-gray-800 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50">
             {p === "google" && <GoogleLogo />}
             {PROVIDER_LABEL[p] ?? p} で{mode === "in" ? "ログイン" : "登録"}
           </button>
@@ -62,11 +62,18 @@ export default function LoginPage() {
   );
 
   return (
-    <form onSubmit={submit} className="mx-auto mt-16 flex max-w-sm flex-col gap-3 card !p-6">
-      <div className="mb-2 text-center">
-        <h1 className="text-2xl font-bold">KadaiHub</h1>
-        <p className="text-sm text-gray-500">課題を設問ごとに共有して、質問し合おう</p>
-      </div>
+    <main className="mx-auto mt-10 flex max-w-sm flex-col gap-5">
+    <div className="text-center">
+      <div className="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-2xl bg-gradient-to-br from-indigo-600 to-fuchsia-600 text-3xl font-black text-white shadow-xl shadow-indigo-300/60">K</div>
+      <h1 className="gradient-text text-3xl font-black tracking-tight">KadaiHub</h1>
+      <p className="mt-1 text-sm text-gray-600">課題を設問ごとに共有して、質問し合おう</p>
+      <ul className="mt-3 flex flex-wrap justify-center gap-2 text-xs text-indigo-700">
+        <li className="rounded-full bg-white/80 px-3 py-1 shadow-sm">📄 PDF/Wordを自動で設問分け</li>
+        <li className="rounded-full bg-white/80 px-3 py-1 shadow-sm">💬 設問ごとに質問</li>
+        <li className="rounded-full bg-white/80 px-3 py-1 shadow-sm">⏰ 期限を共有</li>
+      </ul>
+    </div>
+    <form onSubmit={submit} className="card flex flex-col gap-3 !p-6">
       {oauthButtons}
       {mode === "up" && (
         <input className="input" placeholder="ニックネーム(友達に表示されます)" value={nickname} maxLength={30} required onChange={(e) => setNickname(e.target.value)} />
@@ -78,8 +85,9 @@ export default function LoginPage() {
         {mode === "in" ? "アカウントを作る" : "ログインに戻る"}
       </button>
       {isDesktop && <p className="text-center text-xs text-gray-500">デスクトップ版ではメールアドレスでログインします。Googleログインはブラウザ版で利用できます。</p>}
-      {msg && <p className="text-sm text-red-600">{msg}</p>}
+      {msg && <p className="rounded-lg bg-red-50 p-2 text-sm text-red-600">{msg}</p>}
     </form>
+    </main>
   );
 }
 
