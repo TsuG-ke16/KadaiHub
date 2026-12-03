@@ -8,6 +8,9 @@
     "windows": [],
     "security": { "csp": null }
   },
+  "plugins": {
+    "deep-link": { "desktop": { "schemes": ["kadaihub"] } }
+  },
   "bundle": {
     "active": true,
     "targets": ["nsis", "msi"],

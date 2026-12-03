@@ -21,6 +21,8 @@ jobs:
         env:
           # リポジトリの Settings → Variables に KADAIHUB_URL(デプロイ済みWeb版のURL)を登録しておく
           KADAIHUB_URL: ${{ vars.KADAIHUB_URL || 'https://kadaihub.vercel.app' }}
+          # 「新しい版があります」の判定用(リリースのタグ desktop-build-N の N と同じ値)
+          KADAIHUB_BUILD: ${{ github.run_number }}
       - uses: actions/upload-artifact@v4
         with:
           name: KadaiHub-windows-installer

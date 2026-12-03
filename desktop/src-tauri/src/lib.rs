@@ -7,6 +7,7 @@ use tauri::{
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
     AppHandle, Manager, WebviewUrl, WebviewWindowBuilder, WindowEvent,
 };
+use tauri_plugin_deep_link::DeepLinkExt as _;
 use tauri_plugin_autostart::{MacosLauncher, ManagerExt as _};
 use tauri_plugin_global_shortcut::{Code, GlobalShortcutExt, Modifiers, Shortcut, ShortcutState};
 use tauri_plugin_opener::OpenerExt as _;
@@ -16,6 +17,31 @@ const APP_URL: &str = match option_env!("KADAIHUB_URL") {
     Some(u) => u,
     None => "http://localhost:3000",
 };
+
+/// ビルド番号(CIの実行番号)。Web側が「新しい版があります」を出す判断に使う
+const BUILD: &str = match option_env!("KADAIHUB_BUILD") {
+    Some(b) => b,
+    None => "0",
+};
+
+/// ブラウザでのログイン完了後に届く `kadaihub://auth?access_token=..&refresh_token=..` を処理し、
+/// アプリ内のログイン完了ページへ渡す。想定外の形式・文字は無視する。
+fn handle_deep_link(app: &AppHandle, raw: &str) {
+    let Ok(u) = tauri::Url::parse(raw) else { return };
+    if u.scheme() != "kadaihub" || u.host_str() != Some("auth") {
+        return;
+    }
+    let Some(q) = u.query() else { return };
+    // トークンはURL安全な文字だけ。それ以外が混ざっていたら捨てる
+    if q.is_empty() || !q.chars().all(|c| c.is_ascii_alphanumeric() || "._~%=&-".contains(c)) {
+        return;
+    }
+    let target = format!("{}/auth/desktop-finish#{}", APP_URL.trim_end_matches('/'), q);
+    if let Some(w) = app.get_webview_window("main") {
+        let _ = w.eval(format!("window.location.replace({:?})", target));
+    }
+    show_window(app);
+}
 
 fn show_window(app: &AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
@@ -43,6 +69,7 @@ pub fn run() {
     tauri::Builder::default()
         // 2つ目の起動は、既存のウィンドウを前面に出すだけ
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| show_window(app)))
+        .plugin(tauri_plugin_deep_link::init())
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_autostart::init(
             MacosLauncher::LaunchAgent,
@@ -68,16 +95,31 @@ pub fn run() {
                 .inner_size(1100.0, 760.0)
                 .visible(!hidden)
                 // Web側が「デスクトップ版か」を判定できるようにする(GoogleログインはWeb版のみ)
-                .initialization_script("window.__KADAIHUB_DESKTOP__ = true;")
+                .initialization_script(format!("window.__KADAIHUB_DESKTOP__ = true; window.__KADAIHUB_BUILD__ = {};", BUILD))
                 // 他サイトへの遷移はアプリ内で開かず、既定のブラウザで開く(例: 課題ファイルの署名付きURL)
                 .on_navigation(move |u| {
                     let same = u.host_str().map(str::to_owned) == host;
-                    if !same && matches!(u.scheme(), "http" | "https") {
+                    // Googleログインは、埋め込み画面では拒否されるので、システムのブラウザで行う
+                    let browser_login = same && u.path().starts_with("/auth/desktop-start");
+                    if (!same || browser_login) && matches!(u.scheme(), "http" | "https") {
                         let _ = handle.opener().open_url(u.as_str(), None::<&str>);
                     }
-                    same
+                    same && !browser_login
                 })
                 .build()?;
+
+            // ブラウザでのログイン後に kadaihub:// で戻ってくる(起動中・起動時の両方)
+            let dl_handle = app.handle().clone();
+            app.deep_link().on_open_url(move |ev| {
+                for u in ev.urls() {
+                    handle_deep_link(&dl_handle, u.as_str());
+                }
+            });
+            if let Ok(Some(urls)) = app.deep_link().get_current() {
+                for u in urls {
+                    handle_deep_link(app.handle(), u.as_str());
+                }
+            }
 
             // 初回起動時は自動起動をONにする(トレイのメニューでいつでもOFFにできる)
             let auto = app.autolaunch();

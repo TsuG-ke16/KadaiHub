@@ -45,11 +45,11 @@ export default function LoginPage() {
     else router.replace("/");
   }
 
-  const oauthButtons = !isDesktop && PROVIDERS.length > 0 && (
+  const oauthButtons = PROVIDERS.length > 0 && (
     <>
       <div className="flex flex-col gap-2">
         {PROVIDERS.map((p) => (
-          <button key={p} type="button" onClick={() => oauth(p)} className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white p-2.5 font-medium text-gray-800 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50">
+          <button key={p} type="button" onClick={() => (isDesktop ? location.assign(new URL(`/auth/desktop-start?provider=${p}`, location.origin).href) : oauth(p))} className="flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white p-2.5 font-medium text-gray-800 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50">
             {p === "google" && <GoogleLogo />}
             {PROVIDER_LABEL[p] ?? p} で{mode === "in" ? "ログイン" : "登録"}
           </button>
@@ -84,7 +84,7 @@ export default function LoginPage() {
       <button type="button" className="text-sm underline" onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(""); }}>
         {mode === "in" ? "アカウントを作る" : "ログインに戻る"}
       </button>
-      {isDesktop && <p className="text-center text-xs text-gray-500">デスクトップ版ではメールアドレスでログインします。Googleログインはブラウザ版で利用できます。</p>}
+      {isDesktop && PROVIDERS.length > 0 && <p className="text-center text-xs text-gray-500">Googleなどでログインすると、ブラウザが開きます。ログイン後に、このアプリへ自動で戻ります。</p>}
       {msg && <p className="rounded-lg bg-red-50 p-2 text-sm text-red-600">{msg}</p>}
     </form>
     </main>
