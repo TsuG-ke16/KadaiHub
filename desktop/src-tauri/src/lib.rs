@@ -67,6 +67,8 @@ pub fn run() {
                 .title("KadaiHub")
                 .inner_size(1100.0, 760.0)
                 .visible(!hidden)
+                // Web側が「デスクトップ版か」を判定できるようにする(GoogleログインはWeb版のみ)
+                .initialization_script("window.__KADAIHUB_DESKTOP__ = true;")
                 // 他サイトへの遷移はアプリ内で開かず、既定のブラウザで開く(例: 課題ファイルの署名付きURL)
                 .on_navigation(move |u| {
                     let same = u.host_str().map(str::to_owned) == host;
