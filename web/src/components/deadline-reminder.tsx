@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
+import { showNotification } from "@/lib/notify";
+import { detectDesktop } from "@/lib/desktop";
 
 export type Upcoming = { id: string; groupId: string; title: string; dueAt: string; course: string };
 
@@ -11,7 +13,7 @@ export default function DeadlineReminder({ items }: { items: Upcoming[] }) {
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setPerm(typeof Notification === "undefined" ? "unsupported" : Notification.permission);
+    setPerm(detectDesktop() ? "granted" : typeof Notification === "undefined" ? "unsupported" : Notification.permission);
   }, []);
 
   useEffect(() => {
@@ -23,7 +25,7 @@ export default function DeadlineReminder({ items }: { items: Upcoming[] }) {
         const left = new Date(it.dueAt).getTime() - now;
         if (left > 0 && left <= 24 * 3600 * 1000 && !seen.includes(it.id)) {
           const h = Math.max(1, Math.round(left / 3600000));
-          new Notification(`⏰ 提出期限まであと約${h}時間`, { body: `${it.course ? it.course + "：" : ""}${it.title}` });
+          showNotification(`⏰ 提出期限まであと約${h}時間`, `${it.course ? it.course + "：" : ""}${it.title}`);
           seen.push(it.id);
         }
       }

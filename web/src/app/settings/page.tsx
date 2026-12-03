@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { mailConfigured } from "@/lib/mail";
 import NotifyForm from "./notify-form";
+import LiveSettings from "./live-settings";
 
 export default async function SettingsPage() {
   const supabase = await createClient();
@@ -13,6 +14,7 @@ export default async function SettingsPage() {
         <Link href="/" className="text-sm text-gray-500 hover:text-indigo-700">← ホーム</Link>
         <h1 className="gradient-text text-2xl font-black">通知の設定</h1>
       </header>
+      <LiveSettings />
       <NotifyForm
         userId={u.user!.id}
         email={u.user!.email ?? ""}

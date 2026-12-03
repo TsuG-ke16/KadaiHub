@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import DesktopBanner from "@/components/desktop-banner";
 import UpdateNotice from "@/components/update-notice";
+import LiveNotifier from "@/components/live-notifier";
 import AppHeader from "@/components/app-header";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen">
         <DesktopBanner />
         <UpdateNotice />
+        <LiveNotifier />
         <AppHeader />
         <div className="mx-auto max-w-4xl p-4 pb-16">{children}</div>
       </body>

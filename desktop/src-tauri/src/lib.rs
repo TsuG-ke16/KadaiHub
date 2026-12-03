@@ -43,6 +43,20 @@ fn handle_deep_link(app: &AppHandle, raw: &str) {
     show_window(app);
 }
 
+/// Web側(自分のサイトだけ。capabilities/remote.json)から呼ばれる通知。Windowsのトースト通知を出し、
+/// ウィンドウが前面でなければタスクバーを点滅させる(Teamsのような気づきやすさ)
+#[tauri::command]
+fn notify(app: AppHandle, title: String, body: String) {
+    use tauri_plugin_notification::NotificationExt as _;
+    let cut = |s: String, n: usize| s.chars().take(n).collect::<String>();
+    let _ = app.notification().builder().title(cut(title, 80)).body(cut(body, 200)).show();
+    if let Some(w) = app.get_webview_window("main") {
+        if !w.is_focused().unwrap_or(false) {
+            let _ = w.request_user_attention(Some(tauri::UserAttentionType::Informational));
+        }
+    }
+}
+
 fn show_window(app: &AppHandle) {
     if let Some(w) = app.get_webview_window("main") {
         let _ = w.show();
@@ -70,6 +84,8 @@ pub fn run() {
         // 2つ目の起動は、既存のウィンドウを前面に出すだけ
         .plugin(tauri_plugin_single_instance::init(|app, _args, _cwd| show_window(app)))
         .plugin(tauri_plugin_deep_link::init())
+        .plugin(tauri_plugin_notification::init())
+        .invoke_handler(tauri::generate_handler![notify])
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_autostart::init(
             MacosLauncher::LaunchAgent,

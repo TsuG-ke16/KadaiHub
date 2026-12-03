@@ -1,0 +1,8 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "remote-kadaihub",
+  "description": "KadaiHub本体のWebページ(このURLだけ)から、アプリ側の通知用コマンドを呼べるようにする。プラグインの権限は与えない。",
+  "windows": ["main"],
+  "remote": { "urls": ["https://kadaihub.vercel.app/*"] },
+  "permissions": []
+}
