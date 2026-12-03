@@ -10,10 +10,11 @@ CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
 FAMILIES = {
     "問N":   re.compile(r"^\s*(大?問)\s*(\d+)"),
     "課題N": re.compile(r"^\s*(課題)\s*[-－ー‐]?\s*(\d+|[%s])" % CIRCLED),
+    # 「● J2Kad20D「題名」」: 英数字IDの設問(D, C1, A2, S, X…)。中の①②は手順なので丸数字より優先
+    "ID「":   re.compile(r"^\s*●?\s*[A-Za-z][A-Za-z0-9]*「"),
     # 「②まで作成したときの画面」等の説明文は設問ではない
     "丸数字": re.compile(r"^\s*([%s])(?!\s*(まで|の画面|から))" % CIRCLED),
-    "●":     re.compile(r"^\s*●\s*\S"),                       # ● JKad16D1「…」
-    "ID「":   re.compile(r"^\s*[A-Za-z]+\d+[A-Za-z]\d*\s*「"),     # JKad24D1「…」
+    "●":     re.compile(r"^\s*●\s*\S"),
     "QN":    re.compile(r"^\s*(Q|Q\.)\s*(\d+)", re.I),
     "(N)":   re.compile(r"^\s*[\(（](\d+)[\)）]"),
     "N.":    re.compile(r"^\s*(\d+)\s*[\.．、]\s*\S"),
@@ -46,10 +47,10 @@ def split(lines):
     lines = [unicodedata.normalize("NFKC", l) if False else l for l in lines]
     hits = {}
     for name, rx in FAMILIES.items():
-        idx = [i for i, l in enumerate(lines) if rx.match(l)]
+        idx = [i for i, l in enumerate(lines) if rx.match(l) and not (name == "ID「" and PARENT.search(l.strip()))]
         hits[name] = idx
     # 最も多く当たった型を採用(2件以上)。同数なら優先順。
-    best = max(FAMILIES, key=lambda n: (len(hits[n]) >= 2, len(hits[n]) if len(hits[n]) < 40 else 0))
+    best = "ID「" if len(hits["ID「"]) >= 2 else max(FAMILIES, key=lambda n: (len(hits[n]) >= 2, len(hits[n]) if len(hits[n]) < 40 else 0))
     idx = hits[best]
     if len(idx) < 2:
         return "none", [("全体", "\n".join(lines).strip())]
@@ -60,12 +61,14 @@ def split(lines):
     qs = []
     for k, i in enumerate(idx):
         j = idx[k + 1] if k + 1 < len(idx) else len(lines)
-        if best == "丸数字" and len(parents) >= 2:   # 親見出しで本文を打ち切る
+        if len(parents) >= 2:   # 親見出しで本文を打ち切る
             nxt = [p for p in parents if p > i]
             if nxt: j = min(j, nxt[0])
         body = "\n".join(lines[i:j]).strip()
         pa = parent_of(i)
-        label = (pa + " " if pa else "") + lines[i].strip()[:12]
+        head = lines[i].strip()
+        m = re.match(r"●?\s*([A-Za-z][A-Za-z0-9]*「[^」]*」?)", head) if best == "ID「" else None
+        label = m.group(1) if m else (pa + " " if pa else "") + head[:12]
         qs.append((label, body))
     return best, qs
 

@@ -52,4 +52,33 @@ describe("splitQuestions", () => {
     expect(r.family).toBe("(N)");
     expect(r.questions).toHaveLength(3);
   });
+
+  it("英数字ID(D, C1, A2, S1, X…)の設問に分け、中の①②では分けない", () => {
+    const r = splitQuestions([
+      "J2Kad20「メモリ管理」 課題－①",
+      "● J2Kad20D「スタックオーバーフロー！」（実践編P.79）",
+      "① overflowメソッドを作れ",
+      "② mainから呼べ",
+      "課題完成時の画面",
+      "J2Kad20「メモリ管理」 課題－②",
+      "● J2Kad20C1「アウト・オブ・メモリ！！」",
+      "① 配列を作れ",
+      "J2Kad20「メモリ管理」 課題－⑤",
+      "● J2Kad20B1「コレクションと拡張for文」",
+      "① 表示せよ",
+      "● J2Kad20B2「forEachメソッドとラムダ式」",
+      "① 書き換えよ",
+    ]);
+    expect(r.family).toBe("ID「");
+    expect(r.questions.map((q) => q.label)).toEqual([
+      "J2Kad20D「スタックオーバーフロー！」",
+      "J2Kad20C1「アウト・オブ・メモリ！！」",
+      "J2Kad20B1「コレクションと拡張for文」",
+      "J2Kad20B2「forEachメソッドとラムダ式」",
+    ]);
+    // ①②は設問の本文に残り、親の見出し行は混ざらない
+    expect(r.questions[0].body).toContain("② mainから呼べ");
+    expect(r.questions[0].body).not.toContain("課題－②");
+    expect(r.questions[2].body).not.toContain("B2");
+  });
 });
