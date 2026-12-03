@@ -27,7 +27,7 @@ export default function JoinClient({ code, signedIn }: { code: string; signedIn:
 
   return (
     <main className="mx-auto mt-16 flex max-w-sm flex-col gap-4 text-center">
-      <h1 className="text-xl font-bold">グループへの招待</h1>
+      <h1 className="text-2xl font-bold">グループへの招待</h1>
       {!code ? <p className="text-sm text-red-700">招待リンクが正しくありません。</p> : signedIn ? (
         <div className="card flex flex-col gap-3">
           <p className="text-sm text-gray-600">招待を受けて、グループに参加します。</p>

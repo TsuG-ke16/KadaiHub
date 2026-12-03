@@ -21,7 +21,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ group
   return (
     <main className="flex flex-col gap-4">
       <Link href={`/g/${groupId}/a/${q.assignment_id}`} className="text-sm text-gray-500 hover:text-indigo-700">← 設問一覧</Link>
-      <h1 className="text-xl font-bold">{q.label}</h1>
+      <h1 className="text-2xl font-bold">{q.label}</h1>
       <p className="card whitespace-pre-wrap">{q.body}</p>
       <Thread
         aiEnabled={!!process.env.ANTHROPIC_API_KEY && !!process.env.SUPABASE_SERVICE_ROLE_KEY}

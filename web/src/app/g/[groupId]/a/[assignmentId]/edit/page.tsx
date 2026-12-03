@@ -17,7 +17,7 @@ export default async function EditPage({ params }: { params: Promise<{ groupId: 
     <main className="flex flex-col gap-5">
       <header>
         <Link href={`/g/${groupId}/a/${assignmentId}`} className="text-sm text-gray-500 hover:text-indigo-700">← 課題に戻る</Link>
-        <h1 className="text-xl font-bold">課題を編集</h1>
+        <h1 className="text-2xl font-bold">課題を編集</h1>
       </header>
       <EditForm groupId={groupId} assignmentId={assignmentId} initial={{ title: a.title, dueAt: a.due_at, courseId: a.course_id }} courses={courses ?? []} />
     </main>

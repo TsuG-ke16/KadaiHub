@@ -66,12 +66,12 @@ export default async function GroupPage({ params, searchParams }: Props) {
         <div className="card flex flex-wrap items-center justify-between gap-2">
           <div className="text-sm">
             <p className="font-semibold">友達を招待する</p>
-            <p className="text-gray-600">このコードを伝えると、同じグループに入れます。</p>
+            <p className="text-gray-600">リンクを送るのが簡単です。コードだけ伝えても入れます。</p>
           </div>
           <div className="flex items-center gap-2">
             <code className="rounded-md bg-gray-100 px-3 py-1.5 font-mono text-lg font-bold tracking-widest">{code}</code>
-            <CopyButton text={code} />
-            <CopyButton text={`/join/${code}`} label="招待リンクをコピー" />
+            <CopyButton text={code} label="コードをコピー" />
+            <CopyButton text={`/join/${code}`} label="リンクをコピー(おすすめ)" primary />
           </div>
         </div>
       )}

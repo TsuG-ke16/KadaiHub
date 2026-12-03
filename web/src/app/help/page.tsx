@@ -20,7 +20,7 @@ export default function HelpPage() {
   return (
     <main className="flex flex-col gap-6">
       <div>
-        <h1 className="text-xl font-bold">KadaiHub の使い方</h1>
+        <h1 className="text-2xl font-bold">KadaiHub の使い方</h1>
         <p className="text-gray-600">課題を設問ごとに共有して、教室が違う友達にも質問できるアプリです。</p>
       </div>
 

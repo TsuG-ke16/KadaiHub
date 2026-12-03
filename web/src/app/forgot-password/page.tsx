@@ -25,7 +25,7 @@ export default function ForgotPasswordPage() {
   return (
     <main className="mx-auto mt-10 flex max-w-sm flex-col gap-5">
       <div className="text-center">
-        <h1 className="text-xl font-bold">パスワードの再設定</h1>
+        <h1 className="text-2xl font-bold">パスワードの再設定</h1>
         <p className="mt-1 text-sm text-gray-600">登録したメールアドレスに、再設定用のリンクを送ります。</p>
       </div>
       {sent ? (

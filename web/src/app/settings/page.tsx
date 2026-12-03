@@ -16,7 +16,7 @@ export default async function SettingsPage() {
     <main className="flex flex-col gap-5">
       <header>
         <Link href="/" className="text-sm text-gray-500 hover:text-indigo-700">← ホーム</Link>
-        <h1 className="text-xl font-bold">設定</h1>
+        <h1 className="text-2xl font-bold">設定</h1>
       </header>
       <ProfileForm userId={u.id} nickname={prof?.nickname ?? ""} />
       <LiveSettings />

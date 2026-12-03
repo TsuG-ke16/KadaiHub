@@ -40,7 +40,7 @@ export default function LoginPage() {
   return (
     <main className="mx-auto mt-10 flex max-w-sm flex-col gap-5">
       <div className="text-center">
-        <h1 className="text-xl font-bold">ログイン</h1>
+        <h1 className="text-2xl font-bold">ログイン</h1>
         <p className="mt-1 text-sm text-gray-600">授業の課題を設問ごとに共有して、教室が違う友達にも質問できます。</p>
       </div>
       <form onSubmit={submit} noValidate className="card flex flex-col gap-4 !p-6">

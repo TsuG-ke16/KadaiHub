@@ -77,7 +77,7 @@ export default async function Home() {
       )}
       {!has && (
         <section className="card !p-5">
-          <h1 className="text-xl font-bold">はじめに</h1>
+          <h1 className="text-2xl font-bold">はじめに</h1>
           <p className="mt-1 text-sm text-gray-600">KadaiHub は、課題を設問ごとに共有して、教室が違う友達にも質問できるアプリです。まずは、グループを作るか、友達から聞いた招待コードで参加しましょう。</p>
           <p className="mt-2 text-sm"><Link href="/help" className="text-indigo-700 underline">使い方を見る</Link></p>
         </section>

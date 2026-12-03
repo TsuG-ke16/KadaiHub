@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja">
-      <body className="min-h-screen">
+      <body className="flex min-h-screen flex-col">
         <DesktopBanner />
         <UpdateNotice />
         <LiveNotifier />
         <PwaRegister />
         <AppHeader />
-        <div className="mx-auto max-w-4xl p-4 pb-10">{children}</div>
-        <footer className="mx-auto flex max-w-4xl flex-wrap gap-x-4 gap-y-1 px-4 pb-10 text-xs text-gray-500">
+        <div className="mx-auto w-full max-w-4xl flex-1 p-4 pb-10">{children}</div>
+        <footer className="mx-auto flex w-full max-w-4xl flex-wrap justify-start gap-x-4 gap-y-1 px-4 pb-8 text-xs text-gray-500">
           <a href="/help" className="hover:text-indigo-700">使い方</a>
           <a href="/terms" className="hover:text-indigo-700">利用規約</a>
           <a href="/privacy" className="hover:text-indigo-700">プライバシーポリシー</a>

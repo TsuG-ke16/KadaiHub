@@ -120,7 +120,7 @@ export default function UploadPage() {
     <main className="flex flex-col gap-4">
       <div>
         <Link href={`/g/${groupId}`} className="text-sm text-gray-500 hover:text-indigo-700">← グループに戻る</Link>
-        <h1 className="text-xl font-bold">課題をアップロード</h1>
+        <h1 className="text-2xl font-bold">課題をアップロード</h1>
         <p className="text-sm text-gray-500">課題のファイルを選ぶと、設問ごとに自動で分けます。グループのみんなが設問ごとに質問や回答を書けるようになります。</p>
       </div>
 

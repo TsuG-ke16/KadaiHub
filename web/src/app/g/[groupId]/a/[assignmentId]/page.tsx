@@ -9,12 +9,13 @@ export default async function AssignmentPage({ params }: { params: Promise<{ gro
   const { groupId, assignmentId } = await params;
   const supabase = await createClient();
   const [{ data: a }, uid] = await Promise.all([
-    supabase.from("assignments").select("id,title,due_at,file_path,uploaded_by,groups(created_by)").eq("id", assignmentId).single(),
+    supabase.from("assignments").select("id,title,due_at,file_path,uploaded_by,groups(created_by),courses(name,color)").eq("id", assignmentId).single(),
     requireUserId(supabase),
   ]);
   if (!a) notFound();
   const g = a.groups as unknown as { created_by: string } | { created_by: string }[] | null;
   const ownerId = Array.isArray(g) ? g[0]?.created_by : g?.created_by;
+  const course = (Array.isArray(a.courses) ? a.courses[0] : a.courses) as { name: string; color: string } | null;
   const canEdit = a.uploaded_by === uid || ownerId === uid;
   const [{ data: qs }, { data: counts }, { data: done }, signed] = await Promise.all([
     supabase.from("questions").select("id,label,body,status").eq("assignment_id", assignmentId).order("sort_order"),
@@ -28,7 +29,10 @@ export default async function AssignmentPage({ params }: { params: Promise<{ gro
   return (
     <main className="flex flex-col gap-4">
       <Link href={`/g/${groupId}`} className="text-sm text-gray-500 hover:text-indigo-700">← 一覧</Link>
-      <h1 className="text-xl font-bold">{a.title}</h1>
+      <div>
+        {course && <p className="flex items-center gap-1.5 text-sm text-gray-600"><span className="h-2.5 w-2.5 rounded-full" style={{ background: course.color }} />{course.name}</p>}
+        <h1 className="text-2xl font-bold">{a.title}</h1>
+      </div>
       <div className="card flex flex-wrap items-center gap-3 text-sm">
         {a.due_at && <span className="text-red-600">期限 {formatDateTime(a.due_at)}</span>}
         {signed.data && <a className="btn" href={signed.data.signedUrl} target="_blank" rel="noreferrer">元ファイルを開く</a>}

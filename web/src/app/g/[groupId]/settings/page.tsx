@@ -19,7 +19,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ group
     <main className="flex flex-col gap-5">
       <header>
         <Link href={`/g/${groupId}`} className="text-sm text-gray-500 hover:text-indigo-700">← {group.name}</Link>
-        <h1 className="text-xl font-bold">グループの管理</h1>
+        <h1 className="text-2xl font-bold">グループの管理</h1>
       </header>
       <MemberActions groupId={groupId} groupName={group.name} ownerId={group.created_by} meId={me} members={list} />
     </main>
