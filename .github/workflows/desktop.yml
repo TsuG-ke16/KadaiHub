@@ -25,14 +25,15 @@ jobs:
         with:
           name: KadaiHub-windows-installer
           path: desktop/src-tauri/target/release/bundle/nsis/*.exe
-      # ダウンロードしやすいよう GitHub の Releases にも置く
+      # Web版のダウンロードボタンが指す「最新版」リンク用に、固定名で通常のリリースとして公開する
       - name: Publish release
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="desktop-build-${{ github.run_number }}"
-          gh release create "$TAG" src-tauri/target/release/bundle/nsis/*.exe \
+          cp src-tauri/target/release/bundle/nsis/*-setup.exe KadaiHub-setup.exe
+          gh release create "$TAG" KadaiHub-setup.exe \
             --repo "${{ github.repository }}" --target "${{ github.sha }}" \
-            --prerelease --title "KadaiHub Windows ($TAG)" \
-            --notes "Windows用インストーラー(署名なし)。初回はSmartScreenの警告が出ます。"
+            --latest --title "KadaiHub Windows ($TAG)" \
+            --notes "Windows用インストーラー(署名なし)。初回はSmartScreenの警告が出ます(「詳細情報→実行」)。"
