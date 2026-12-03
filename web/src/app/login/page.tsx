@@ -64,7 +64,7 @@ export default function LoginPage() {
   return (
     <main className="mx-auto mt-12 flex max-w-sm flex-col gap-5">
     <div className="text-center">
-            <h1 className="text-xl font-bold">ログイン</h1>
+            <h1 className="text-xl font-bold">{mode === "in" ? "ログイン" : "アカウントを作る"}</h1>
       <p className="mt-1 text-sm text-gray-600">課題を設問ごとに共有して、友達に質問できます。</p>
     </div>
     <form onSubmit={submit} className="card flex flex-col gap-3 !p-6">
