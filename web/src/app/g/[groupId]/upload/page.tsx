@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { extractLines } from "@/lib/split/extract";
 import { splitQuestions, type Question } from "@/lib/split/splitter";
+import { announce } from "@/lib/push-client";
 
 type Course = { id: string; name: string };
 const NEW = "__new__";
@@ -104,6 +105,7 @@ export default function UploadPage() {
         qs.map((q, i) => ({ group_id: groupId, assignment_id: a.id, label: q.label.trim() || `設問${i + 1}`, body: q.body, sort_order: i })),
       );
       if (qe) throw qe;
+      announce("assignment", a.id);
       router.push(`/g/${groupId}/a/${a.id}`);
     } catch (e) {
       setBusy(false);

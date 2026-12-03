@@ -3,6 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { mailConfigured } from "@/lib/mail";
 import NotifyForm from "./notify-form";
 import LiveSettings from "./live-settings";
+import PushSettings from "./push-settings";
 
 export default async function SettingsPage() {
   const supabase = await createClient();
@@ -15,6 +16,7 @@ export default async function SettingsPage() {
         <h1 className="text-xl font-bold">通知の設定</h1>
       </header>
       <LiveSettings />
+      <PushSettings />
       <NotifyForm
         userId={u.user!.id}
         email={u.user!.email ?? ""}

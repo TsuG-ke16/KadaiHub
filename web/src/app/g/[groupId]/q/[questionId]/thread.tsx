@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { announce } from "@/lib/push-client";
 
 type Post = { id: string; author_id: string | null; kind: string; body: string; created_at: string };
 const KIND_LABEL: Record<string, string> = { question: "質問", answer: "回答", comment: "コメント" };
@@ -17,8 +18,9 @@ export default function Thread(props: { aiEnabled: boolean; groupId: string; que
 
   async function post(e: React.FormEvent) {
     e.preventDefault();
-    const { error } = await createClient().from("posts").insert({ group_id: props.groupId, question_id: props.questionId, author_id: props.userId, kind, body });
+    const { data: row, error } = await createClient().from("posts").insert({ group_id: props.groupId, question_id: props.questionId, author_id: props.userId, kind, body }).select("id").single();
     if (error) return setErr(error.message);
+    announce("post", row.id);
     setBody("");
     router.refresh();
   }

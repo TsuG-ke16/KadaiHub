@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import CopyButton from "@/components/copy-button";
+import { FileIcon, SettingsIcon, UploadIcon } from "@/components/icons";
 
 type Props = { params: Promise<{ groupId: string }>; searchParams: Promise<{ view?: string; course?: string }> };
 
@@ -46,8 +47,8 @@ export default async function GroupPage({ params, searchParams }: Props) {
           <p className="text-sm text-gray-500">メンバー {memberCount ?? 1}人</p>
         </div>
         <div className="flex gap-2">
-          <Link href={`/g/${groupId}/settings`} className="btn">管理</Link>
-          <Link href={`/g/${groupId}/upload`} className="btn-primary">＋ 課題をアップロード</Link>
+          <Link href={`/g/${groupId}/settings`} className="btn"><SettingsIcon size={16} />管理</Link>
+          <Link href={`/g/${groupId}/upload`} className="btn-primary"><UploadIcon size={16} />課題をアップロード</Link>
         </div>
       </header>
 
@@ -101,6 +102,7 @@ export default async function GroupPage({ params, searchParams }: Props) {
 
       {!assignments?.length && (
         <section className="card text-center">
+          <FileIcon size={32} className="mx-auto text-gray-400" />
           <p className="mt-2 font-bold">{view === "due" ? "期限付きの課題はまだありません" : "課題はまだありません"}</p>
           <ol className="mx-auto mt-3 max-w-sm list-decimal pl-5 text-left text-sm text-gray-600">
             <li>「課題をアップロード」で PDF か Word を選ぶ</li>

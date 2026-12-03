@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import GroupForms from "./group-forms";
 import DeadlineReminder, { type Upcoming } from "@/components/deadline-reminder";
+import { ClockIcon } from "@/components/icons";
 
 const currentTime = () => Date.now();
 
@@ -35,7 +36,7 @@ export default async function Home() {
       {upcoming.length > 0 && (
         <section className="card">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-base font-bold">期限が近い課題</h2>
+            <h2 className="flex items-center gap-1.5 text-base font-bold"><ClockIcon className="text-red-600" />期限が近い課題</h2>
             <DeadlineReminder items={upcoming} />
           </div>
           <ul className="divide-y divide-gray-100">

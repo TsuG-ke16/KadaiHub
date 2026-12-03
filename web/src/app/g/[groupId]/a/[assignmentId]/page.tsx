@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import DoneToggle from "./done-toggle";
+import { PencilIcon } from "@/components/icons";
 
 export default async function AssignmentPage({ params }: { params: Promise<{ groupId: string; assignmentId: string }> }) {
   const { groupId, assignmentId } = await params;
@@ -28,7 +29,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ gro
       <div className="card flex flex-wrap items-center gap-3 text-sm">
         {a.due_at && <span className="text-red-600">期限 {new Date(a.due_at).toLocaleString("ja-JP")}</span>}
         {signed.data && <a className="btn" href={signed.data.signedUrl} target="_blank" rel="noreferrer">元ファイルを開く</a>}
-        {canEdit && <Link href={`/g/${groupId}/a/${assignmentId}/edit`} className="btn">編集</Link>}
+        {canEdit && <Link href={`/g/${groupId}/a/${assignmentId}/edit`} className="btn"><PencilIcon size={16} />編集</Link>}
         <DoneToggle assignmentId={assignmentId} initial={!!done?.length} userId={uid} />
       </div>
       <p className="text-sm text-gray-500">設問を選ぶと、質問や回答を書けます。</p>

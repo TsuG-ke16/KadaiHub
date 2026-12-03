@@ -2,6 +2,8 @@
 import { useState, useSyncExternalStore } from "react";
 import { LIVE_KEY, getLiveMode, showNotification, type LiveMode } from "@/lib/notify";
 import { detectDesktop, noopSubscribe } from "@/lib/desktop";
+import { BellIcon } from "@/components/icons";
+import { syncPushMode } from "@/lib/push-client";
 
 const OPTIONS: [LiveMode, string, string][] = [
   ["all", "すべて", "新しい課題と、グループ内のすべての質問・回答"],
@@ -18,6 +20,7 @@ export default function LiveSettings() {
   async function choose(m: LiveMode) {
     setMode(m);
     localStorage.setItem(LIVE_KEY, m);
+    syncPushMode(m); // プッシュ通知の範囲にも反映
     // ブラウザ版は通知の許可が必要(デスクトップ版は不要)
     if (m !== "off" && !isDesktop && typeof Notification !== "undefined" && Notification.permission === "default") await Notification.requestPermission();
   }
@@ -25,7 +28,7 @@ export default function LiveSettings() {
   return (
     <section className="card flex flex-col gap-3">
       <div>
-        <h2 className="font-bold">デスクトップ通知</h2>
+        <h2 className="flex items-center gap-1.5 font-bold"><BellIcon />デスクトップ通知</h2>
         <p className="hint">{isDesktop ? "アプリが開いている間(トレイに隠れている間も)、Windowsの通知で知らせます。" : "このページを開いている間、ブラウザの通知で知らせます。常に通知を受け取りたい場合は、デスクトップ版アプリが便利です。"}この設定は、この端末だけに保存されます。</p>
       </div>
       <div className="flex flex-col gap-2">
