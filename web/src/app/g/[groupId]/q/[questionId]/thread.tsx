@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 type Post = { id: string; author_id: string | null; kind: string; body: string; created_at: string };
 const KIND_LABEL: Record<string, string> = { question: "質問", answer: "回答", comment: "コメント" };
 
-export default function Thread(props: { groupId: string; questionId: string; userId: string; names: Record<string, string>; initialPosts: Post[] }) {
+export default function Thread(props: { aiEnabled: boolean; groupId: string; questionId: string; userId: string; names: Record<string, string>; initialPosts: Post[] }) {
   const router = useRouter();
   const [body, setBody] = useState("");
   const [kind, setKind] = useState<"question" | "answer" | "comment">("question");
@@ -34,10 +34,10 @@ export default function Thread(props: { groupId: string; questionId: string; use
 
   return (
     <section className="flex flex-col gap-3">
-      <div className="flex gap-2">
+      {props.aiEnabled && <div className="flex gap-2">
         <button onClick={() => ask("hint")} disabled={!!loading} className="rounded border px-3 py-1">💡 {loading === "hint" ? "考え中…" : "ヒントを見る"}</button>
         <button onClick={() => ask("answer")} disabled={!!loading} className="rounded border px-3 py-1">✅ {loading === "answer" ? "考え中…" : "答えを見る"}</button>
-      </div>
+      </div>}
       {(["hint", "answer"] as const).map((k) => ai[k] && (
         <div key={k} className="rounded border-l-4 border-purple-500 bg-purple-50 p-3 text-black">
           <b>🤖 AI{k === "hint" ? "のヒント" : "の答えと解説"}</b>

@@ -12,6 +12,7 @@ const SYSTEM = {
 } as const;
 
 export async function POST(req: Request) {
+  if (!process.env.ANTHROPIC_API_KEY || !process.env.SUPABASE_SERVICE_ROLE_KEY) return NextResponse.json({ error: "AI機能は現在オフです" }, { status: 503 });
   const { questionId, kind } = (await req.json()) as { questionId?: string; kind?: "hint" | "answer" };
   if (!questionId || (kind !== "hint" && kind !== "answer")) return NextResponse.json({ error: "bad request" }, { status: 400 });
 

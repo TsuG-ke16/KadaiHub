@@ -19,7 +19,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ group
       <Link href={`/g/${groupId}/a/${q.assignment_id}`} className="text-sm text-gray-500">← 設問一覧</Link>
       <h1 className="text-xl font-bold">{q.label}</h1>
       <p className="whitespace-pre-wrap rounded border bg-white p-3 dark:bg-gray-900">{q.body}</p>
-      <Thread groupId={groupId} questionId={questionId} userId={uid} names={names} initialPosts={posts ?? []} />
+      <Thread aiEnabled={!!process.env.ANTHROPIC_API_KEY && !!process.env.SUPABASE_SERVICE_ROLE_KEY} groupId={groupId} questionId={questionId} userId={uid} names={names} initialPosts={posts ?? []} />
     </main>
   );
 }
