@@ -25,7 +25,7 @@ export default function DeadlineReminder({ items }: { items: Upcoming[] }) {
         const left = new Date(it.dueAt).getTime() - now;
         if (left > 0 && left <= 24 * 3600 * 1000 && !seen.includes(it.id)) {
           const h = Math.max(1, Math.round(left / 3600000));
-          showNotification(`⏰ 提出期限まであと約${h}時間`, `${it.course ? it.course + "：" : ""}${it.title}`);
+          showNotification(`提出期限まであと約${h}時間`, `${it.course ? it.course + "：" : ""}${it.title}`);
           seen.push(it.id);
         }
       }
@@ -40,7 +40,7 @@ export default function DeadlineReminder({ items }: { items: Upcoming[] }) {
   if (perm === "denied") return <p className="text-xs text-gray-500">通知がブロックされています。ブラウザの設定で許可すると、期限前にお知らせできます。</p>;
   return (
     <button className="btn !py-1 text-xs" onClick={async () => setPerm(await Notification.requestPermission())}>
-      🔔 期限の通知をオンにする
+      期限の通知をオンにする
     </button>
   );
 }

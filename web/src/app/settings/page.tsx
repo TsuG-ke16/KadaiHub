@@ -12,7 +12,7 @@ export default async function SettingsPage() {
     <main className="flex flex-col gap-5">
       <header>
         <Link href="/" className="text-sm text-gray-500 hover:text-indigo-700">← ホーム</Link>
-        <h1 className="gradient-text text-2xl font-black">通知の設定</h1>
+        <h1 className="text-xl font-bold">通知の設定</h1>
       </header>
       <LiveSettings />
       <NotifyForm

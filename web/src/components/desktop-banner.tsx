@@ -13,9 +13,9 @@ export default function DesktopBanner() {
 
   if (isDesktop || !isWindows || dismissedBefore || closed) return null;
   return (
-    <div className="flex flex-wrap items-center gap-3 bg-indigo-600 px-4 py-2 text-sm text-white">
-      <span className="flex-1">💻 Windows版アプリなら <kbd className="rounded bg-white/20 px-1">Ctrl+Alt+K</kbd> ですぐ起動でき、閉じてもトレイに常駐します。</span>
-      <a href={DESKTOP_DOWNLOAD_URL} className="rounded bg-white px-3 py-1 font-semibold text-indigo-700">ダウンロード</a>
+    <div className="flex flex-wrap items-center gap-3 bg-gray-800 px-4 py-2 text-sm text-white">
+      <span className="flex-1">Windows版アプリなら <kbd className="rounded bg-white/20 px-1">Ctrl+Alt+K</kbd> ですぐ起動でき、閉じてもトレイに常駐します。</span>
+      <a href={DESKTOP_DOWNLOAD_URL} className="rounded bg-white px-3 py-1 font-semibold text-gray-900">ダウンロード</a>
       <button
         aria-label="閉じる"
         onClick={() => { localStorage.setItem(KEY, "1"); setClosed(true); }}

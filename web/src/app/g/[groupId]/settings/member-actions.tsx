@@ -56,7 +56,7 @@ export default function MemberActions({ groupId, groupName, ownerId, meId, membe
           {members.map((m) => (
             <li key={m.userId} className="flex items-center justify-between gap-3 py-2">
               <span className="flex items-center gap-2">
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-gradient-to-br from-indigo-500 to-fuchsia-500 text-sm font-bold text-white">{m.nickname.slice(0, 1)}</span>
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-indigo-100 text-sm font-bold text-indigo-700">{m.nickname.slice(0, 1)}</span>
                 <span className="font-medium">{m.nickname}</span>
                 {m.userId === ownerId && <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-700">オーナー</span>}
                 {m.userId === meId && <span className="text-xs text-gray-400">(あなた)</span>}
@@ -86,7 +86,7 @@ export default function MemberActions({ groupId, groupName, ownerId, meId, membe
           <p className="hint">課題・設問・投稿・アップロードしたファイルがすべて消え、元に戻せません。確認のため、グループ名「{groupName}」を入力してください。</p>
           <div className="mt-2 flex flex-wrap gap-2">
             <input className="input !w-auto flex-1" value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder={groupName} />
-            <button className="btn-primary !from-rose-600 !via-rose-600 !to-red-600" disabled={confirm !== groupName || busy} onClick={removeGroup}>
+            <button className="btn-primary !bg-red-700 hover:!bg-red-800" disabled={confirm !== groupName || busy} onClick={removeGroup}>
               {busy ? "削除中…" : "完全に削除"}
             </button>
           </div>

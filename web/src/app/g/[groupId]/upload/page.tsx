@@ -117,7 +117,7 @@ export default function UploadPage() {
     <main className="flex flex-col gap-4">
       <div>
         <Link href={`/g/${groupId}`} className="text-sm text-gray-500 hover:text-indigo-700">← グループに戻る</Link>
-        <h1 className="text-2xl font-extrabold">課題をアップロード</h1>
+        <h1 className="text-xl font-bold">課題をアップロード</h1>
         <p className="text-sm text-gray-500">課題のファイルを選ぶと、設問ごとに自動で分けます。グループのみんなが設問ごとに質問や回答を書けるようになります。</p>
       </div>
 
@@ -127,10 +127,9 @@ export default function UploadPage() {
           onDragOver={(e) => { e.preventDefault(); setDrag(true); }}
           onDragLeave={() => setDrag(false)}
           onDrop={(e) => { e.preventDefault(); setDrag(false); onFile(e.dataTransfer.files?.[0] ?? null); }}
-          className={`cursor-pointer rounded-xl border-2 border-dashed p-8 text-center transition ${drag ? "border-indigo-500 bg-indigo-50" : "border-gray-300 hover:border-indigo-400 hover:bg-indigo-50/40"}`}
+          className={`cursor-pointer rounded-lg border-2 border-dashed p-8 text-center transition ${drag ? "border-indigo-500 bg-indigo-50" : "border-gray-300 hover:border-indigo-400 hover:bg-indigo-50/40"}`}
         >
-          <div className="text-3xl">📄</div>
-          {file
+                    {file
             ? <p className="mt-1 font-semibold">{file.name}</p>
             : <p className="mt-1 font-semibold">ここにファイルをドラッグ、またはクリックして選択</p>}
           <p className="hint">PDF または Word(.docx)・20MBまで</p>
@@ -177,7 +176,7 @@ export default function UploadPage() {
             <p className="hint mb-3">自動で分けた結果です。間違っていたら直せます。「統合」で次の設問とくっつけ、「削除」で要らない設問を消します。</p>
             <ol className="flex flex-col gap-3">
               {qs.map((q, i) => (
-                <li key={i} className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+                <li key={i} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">{i + 1}</span>
                     <input className="input !w-auto min-w-0 flex-1 !py-1 text-sm" aria-label="設問の名前" value={q.label} onChange={(e) => setQs((a) => a.map((x, k) => k === i ? { ...x, label: e.target.value } : x))} />
@@ -195,7 +194,7 @@ export default function UploadPage() {
         )}
       </Step>
 
-      <div className="sticky bottom-0 -mx-4 border-t bg-white/90 p-3 backdrop-blur">
+      <div className="sticky bottom-0 -mx-4 border-t bg-white p-3">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <p className="text-sm text-gray-500">{missing || "準備OK。公開するとグループのみんなに見えます。"}</p>
           <button disabled={busy || !!missing} onClick={save} className="btn-primary shrink-0">{busy ? "保存中…" : "この内容で公開"}</button>

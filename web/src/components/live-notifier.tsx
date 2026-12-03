@@ -38,13 +38,13 @@ export default function LiveNotifier() {
           const a = q?.assignments as unknown as { title: string } | { title: string }[] | null;
           const title = (Array.isArray(a) ? a[0]?.title : a?.title) ?? "";
           const what = row.kind === "question" ? "質問" : row.kind === "answer" ? "回答" : "コメント";
-          showNotification(`💬 ${what}: ${cut(`${title} ${q?.label ?? ""}`, 50)}`, `${await nick(row.author_id)}: ${cut(row.body, 100)}`);
+          showNotification(`${what}: ${cut(`${title} ${q?.label ?? ""}`, 50)}`, `${await nick(row.author_id)}: ${cut(row.body, 100)}`);
         })
         .on("postgres_changes", { event: "INSERT", schema: "public", table: "assignments" }, async (p) => {
           const row = p.new as AssignmentRow;
           if (getLiveMode() === "off" || row.uploaded_by === me) return;
           const { data: c } = await supabase.from("courses").select("name").eq("id", row.course_id).maybeSingle();
-          showNotification(`📄 新しい課題: ${cut(row.title, 60)}`, `${c?.name ?? ""} ・ ${await nick(row.uploaded_by)} さんが投稿しました`);
+          showNotification(`新しい課題: ${cut(row.title, 60)}`, `${c?.name ?? ""} ・ ${await nick(row.uploaded_by)} さんが投稿しました`);
         })
         .subscribe();
       stop = () => { supabase.removeChannel(channel); };

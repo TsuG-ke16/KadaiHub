@@ -25,18 +25,18 @@ export default function LiveSettings() {
   return (
     <section className="card flex flex-col gap-3">
       <div>
-        <h2 className="font-bold">🔔 デスクトップ通知</h2>
+        <h2 className="font-bold">デスクトップ通知</h2>
         <p className="hint">{isDesktop ? "アプリが開いている間(トレイに隠れている間も)、Windowsの通知で知らせます。" : "このページを開いている間、ブラウザの通知で知らせます。常に通知を受け取りたい場合は、デスクトップ版アプリが便利です。"}この設定は、この端末だけに保存されます。</p>
       </div>
       <div className="flex flex-col gap-2">
         {OPTIONS.map(([v, label, desc]) => (
-          <label key={v} className="flex cursor-pointer items-start gap-2 rounded-xl border border-gray-200 bg-white/70 p-3 has-[:checked]:border-indigo-400 has-[:checked]:bg-indigo-50">
+          <label key={v} className="flex cursor-pointer items-start gap-2 rounded-lg border border-gray-200 bg-white p-3 has-[:checked]:border-indigo-400 has-[:checked]:bg-indigo-50">
             <input type="radio" name="live" className="mt-1" checked={cur === v} onChange={() => choose(v)} />
             <span><span className="font-medium">{label}</span>{desc && <span className="block text-xs text-gray-500">{desc}</span>}</span>
           </label>
         ))}
       </div>
-      <div><button className="btn" onClick={() => showNotification("💬 テスト通知", "このように表示されます")}>テスト通知を出す</button></div>
+      <div><button className="btn" onClick={() => showNotification("テスト通知", "このように表示されます")}>テスト通知を出す</button></div>
     </section>
   );
 }

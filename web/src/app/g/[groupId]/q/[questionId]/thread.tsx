@@ -35,19 +35,19 @@ export default function Thread(props: { aiEnabled: boolean; groupId: string; que
   return (
     <section className="flex flex-col gap-3">
       {props.aiEnabled && <div className="flex gap-2">
-        <button onClick={() => ask("hint")} disabled={!!loading} className="btn">💡 {loading === "hint" ? "考え中…" : "ヒントを見る"}</button>
-        <button onClick={() => ask("answer")} disabled={!!loading} className="btn">✅ {loading === "answer" ? "考え中…" : "答えを見る"}</button>
+        <button onClick={() => ask("hint")} disabled={!!loading} className="btn">{loading === "hint" ? "考え中…" : "ヒントを見る"}</button>
+        <button onClick={() => ask("answer")} disabled={!!loading} className="btn">{loading === "answer" ? "考え中…" : "答えを見る"}</button>
       </div>}
       {(["hint", "answer"] as const).map((k) => ai[k] && (
-        <div key={k} className="rounded-xl border-l-4 border-purple-500 bg-purple-50 p-3 text-gray-900">
-          <b>🤖 AI{k === "hint" ? "のヒント" : "の答えと解説"}</b>
+        <div key={k} className="rounded-lg border-l-4 border-gray-400 bg-gray-50 p-3 text-gray-900">
+          <b>AI{k === "hint" ? "のヒント" : "の答えと解説"}</b>
           <span className="ml-2 text-xs">間違っている場合があります</span>
           <p className="mt-1 whitespace-pre-wrap">{ai[k]}</p>
         </div>
       ))}
       {err && <p className="text-sm text-red-600">{err}</p>}
 
-      {props.initialPosts.length === 0 && <p className="rounded-xl bg-white p-4 text-center text-sm text-gray-500">まだ投稿がありません。分からないことを、最初に質問してみましょう。</p>}
+      {props.initialPosts.length === 0 && <p className="rounded-lg bg-white p-4 text-center text-sm text-gray-500">まだ投稿がありません。分からないことを、最初に質問してみましょう。</p>}
       <ul className="flex flex-col gap-2">
         {props.initialPosts.map((p) => (
           <li key={p.id} className="card">
