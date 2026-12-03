@@ -45,7 +45,10 @@ export default async function GroupPage({ params, searchParams }: Props) {
           <h1 className="gradient-text text-3xl font-black">{group.name}</h1>
           <p className="text-sm text-gray-500">メンバー {memberCount ?? 1}人</p>
         </div>
-        <Link href={`/g/${groupId}/upload`} className="btn-primary">＋ 課題をアップロード</Link>
+        <div className="flex gap-2">
+          <Link href={`/g/${groupId}/settings`} className="btn">⚙ 管理</Link>
+          <Link href={`/g/${groupId}/upload`} className="btn-primary">＋ 課題をアップロード</Link>
+        </div>
       </header>
 
       {code && (
