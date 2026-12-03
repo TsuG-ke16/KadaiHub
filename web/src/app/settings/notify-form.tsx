@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Section from "@/components/section";
 import { createClient } from "@/lib/supabase/client";
 import { MailIcon } from "@/components/icons";
 
@@ -23,9 +24,8 @@ export default function NotifyForm({ userId, email, initial, mailReady }: { user
   }
 
   return (
-    <section className="card flex flex-col gap-4">
+    <Section title={<><MailIcon />期限のメール通知</>} className="flex flex-col gap-4">
       <div>
-        <h2 className="flex items-center gap-1.5 font-bold"><MailIcon />期限のメール通知</h2>
         <p className="hint">期限が近い未完了の課題を、毎朝8時ごろ、まとめて1通のメールでお知らせします。送り先: {email}</p>
         {!mailReady && <p className="mt-1 rounded-lg bg-amber-50 p-2 text-xs text-amber-700">メール送信はまだ準備中です。設定は保存できますが、準備が整うまでメールは届きません。</p>}
       </div>
@@ -45,6 +45,6 @@ export default function NotifyForm({ userId, email, initial, mailReady }: { user
         <button className="btn" onClick={test} disabled={!mailReady}>テストメールを送る</button>
         {msg && <span className="text-sm text-gray-600">{msg}</span>}
       </div>
-    </section>
+    </Section>
   );
 }

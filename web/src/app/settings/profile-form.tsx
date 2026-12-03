@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Section from "@/components/section";
 import { createClient } from "@/lib/supabase/client";
 
 export default function ProfileForm({ userId, nickname }: { userId: string; nickname: string }) {
@@ -26,8 +27,7 @@ export default function ProfileForm({ userId, nickname }: { userId: string; nick
   }
 
   return (
-    <section className="card flex flex-col gap-4">
-      <h2 className="font-bold">プロフィール</h2>
+    <Section title="プロフィール" className="flex flex-col gap-4">
       <form onSubmit={saveName} className="flex flex-col gap-2">
         <label className="label" htmlFor="nick">表示名(グループ内で他の人に見えます)</label>
         <div className="flex gap-2">
@@ -44,6 +44,6 @@ export default function ProfileForm({ userId, nickname }: { userId: string; nick
       </form>
       <p role="status" aria-live="polite" className="text-sm text-green-700">{msg}</p>
       {err && <p role="alert" className="rounded-md bg-red-50 p-2 text-sm text-red-700">{err}</p>}
-    </section>
+    </Section>
   );
 }

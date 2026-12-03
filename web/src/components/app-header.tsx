@@ -19,7 +19,7 @@ export default async function AppHeader() {
           {!user && <Link href="/login" className="text-gray-600 hover:text-indigo-700">ログイン</Link>}
           {user && (
             <Link href="/settings" className="flex items-center gap-2 text-gray-700 hover:text-indigo-700" aria-label={`${nickname} の設定`}>
-              <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-b from-indigo-400 to-indigo-600 text-xs font-bold text-white">{nickname.slice(0, 1).toUpperCase()}</span>
+              <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-b from-indigo-200 to-indigo-300 text-xs font-bold text-indigo-900">{nickname.slice(0, 1).toUpperCase()}</span>
               <span className="hidden max-w-32 truncate sm:inline">{nickname}</span>
             </Link>
           )}

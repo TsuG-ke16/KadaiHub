@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Section from "@/components/section";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient, getClaims } from "@/lib/supabase/server";
@@ -42,11 +43,7 @@ export default async function Home() {
   return (
     <main className="flex flex-col gap-6">
       {upcoming.length > 0 && (
-        <section className="card">
-          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-            <h2 className="flex items-center gap-1.5 text-base font-bold"><ClockIcon className="text-red-600" />期限が近い課題</h2>
-            <DeadlineReminder items={upcoming} />
-          </div>
+        <Section title={<><ClockIcon className="text-red-600" />期限が近い課題</>} action={<DeadlineReminder items={upcoming} />}>
           <ul className="divide-y divide-gray-100">
             {upcoming.map((u) => (
               <li key={u.id}>
@@ -57,18 +54,18 @@ export default async function Home() {
               </li>
             ))}
           </ul>
-        </section>
+        </Section>
       )}
       {has && (
         <section>
-          <h2 className="mb-2 text-base font-bold">参加中のグループ</h2>
+          <h2 className="section-title mb-2">参加中のグループ</h2>
           <ul className="grid gap-3 sm:grid-cols-2">
             {groups!.map((g) => (
               <li key={g.id}>
                 <Link href={`/g/${g.id}`} className="card-link flex items-center gap-3">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-indigo-100 font-bold text-indigo-700">{g.name.slice(0, 1)}</span>
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-indigo-100 font-bold text-indigo-900">{g.name.slice(0, 1)}</span>
                   <span className="flex-1 font-semibold">{g.name}</span>
-                  <span className="text-indigo-600">→</span>
+                  <span className="text-indigo-500">→</span>
                 </Link>
               </li>
             ))}

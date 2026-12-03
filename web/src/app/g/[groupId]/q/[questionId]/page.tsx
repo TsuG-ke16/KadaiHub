@@ -19,7 +19,7 @@ export default async function QuestionPage({ params }: { params: Promise<{ group
   const names = Object.fromEntries((profs ?? []).map((p) => [p.id, p.nickname]));
 
   return (
-    <main className="flex flex-col gap-4">
+    <main className="flex flex-col gap-6">
       <Link href={`/g/${groupId}/a/${q.assignment_id}`} className="text-sm text-gray-500 hover:text-indigo-700">← 設問一覧</Link>
       <h1 className="text-2xl font-bold">{q.label}</h1>
       <p className="card whitespace-pre-wrap">{q.body}</p>

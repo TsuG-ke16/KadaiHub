@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Section from "@/components/section";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -13,13 +14,12 @@ const NEW = "__new__";
 
 function Step({ n, title, done, children }: { n: number; title: string; done?: boolean; children: React.ReactNode }) {
   return (
-    <section className="card">
-      <h2 className="mb-3 flex items-center gap-2 font-bold">
-        <span className={`grid h-6 w-6 place-items-center rounded-full text-xs text-white ${done ? "bg-green-500" : "bg-indigo-600"}`}>{done ? "✓" : n}</span>
-        {title}
-      </h2>
+    <Section title={<>
+      <span className={`grid h-6 w-6 place-items-center rounded-full text-xs font-bold ${done ? "bg-green-500 text-white" : "bg-indigo-200 text-indigo-900"}`}>{done ? "✓" : n}</span>
+      {title}
+    </>}>
       {children}
-    </section>
+    </Section>
   );
 }
 
@@ -117,7 +117,7 @@ export default function UploadPage() {
   const noteStyle = { ok: "bg-green-50 text-green-800", warn: "bg-amber-50 text-amber-800", err: "bg-red-50 text-red-700" };
 
   return (
-    <main className="flex flex-col gap-4">
+    <main className="flex flex-col gap-6">
       <div>
         <Link href={`/g/${groupId}`} className="text-sm text-gray-500 hover:text-indigo-700">← グループに戻る</Link>
         <h1 className="text-2xl font-bold">課題をアップロード</h1>
@@ -152,9 +152,9 @@ export default function UploadPage() {
             <label className="label">授業</label>
             <div className="flex flex-wrap gap-2">
               {courses?.map((c) => (
-                <button key={c.id} type="button" onClick={() => setCourseId(c.id)} className={`chip ${courseId === c.id ? "border-indigo-600 bg-indigo-600 text-white" : "border-gray-300 bg-white hover:border-indigo-400"}`}>{c.name}</button>
+                <button key={c.id} type="button" onClick={() => setCourseId(c.id)} className={`chip ${courseId === c.id ? "border-indigo-300 bg-indigo-200 font-semibold text-indigo-900" : "border-gray-300 bg-white hover:border-indigo-400"}`}>{c.name}</button>
               ))}
-              <button type="button" onClick={() => setCourseId(NEW)} className={`chip ${needNewName ? "border-indigo-600 bg-indigo-50 text-indigo-700" : "border-dashed border-gray-300 bg-white hover:border-indigo-400"}`}>＋ 新しい授業</button>
+              <button type="button" onClick={() => setCourseId(NEW)} className={`chip ${needNewName ? "border-indigo-300 bg-indigo-50 text-indigo-800" : "border-dashed border-gray-300 bg-white hover:border-indigo-400"}`}>＋ 新しい授業</button>
             </div>
             {needNewName && (
               <>
@@ -181,7 +181,7 @@ export default function UploadPage() {
               {qs.map((q, i) => (
                 <li key={i} className="rounded-lg border border-gray-200 bg-gray-50 p-3">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">{i + 1}</span>
+                    <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-900">{i + 1}</span>
                     <input className="input !w-auto min-w-0 flex-1 !py-1 text-sm" aria-label="設問の名前" value={q.label} onChange={(e) => setQs((a) => a.map((x, k) => k === i ? { ...x, label: e.target.value } : x))} />
                     <button className="btn !px-2 !py-1" disabled={i === 0} onClick={() => move(i, -1)} aria-label="上へ">↑</button>
                     <button className="btn !px-2 !py-1" disabled={i === qs.length - 1} onClick={() => move(i, 1)} aria-label="下へ">↓</button>
@@ -197,7 +197,7 @@ export default function UploadPage() {
         )}
       </Step>
 
-      <div className="sticky bottom-0 -mx-4 border-t bg-white p-3">
+      <div className="glass sticky bottom-2 z-20 rounded-2xl p-3">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
           <p className="text-sm text-gray-500">{missing || "準備OK。公開するとグループのみんなに見えます。"}</p>
           <button disabled={busy || !!missing} onClick={save} className="btn-primary shrink-0">{busy ? "保存中…" : "この内容で公開"}</button>

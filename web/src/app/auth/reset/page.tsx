@@ -60,7 +60,7 @@ export default function ResetPage() {
     );
   }
   return (
-    <main className="mx-auto mt-10 flex max-w-sm flex-col gap-5">
+    <main className="mx-auto mt-10 flex max-w-sm flex-col gap-6">
       <h1 className="text-center text-xl font-bold">新しいパスワードを設定</h1>
       <form onSubmit={submit} noValidate className="card flex flex-col gap-4 !p-6">
         <Field label="新しいパスワード" hint="8文字以上で入力してください。" error={errors.password}>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Section from "@/components/section";
 
 const steps = [
   ["グループを作る / 参加する", "ホームで「グループを作る」を押すと、招待コードが発行されます。友達にコードを伝えると、「招待コードで参加」から同じグループに入れます。"],
@@ -24,12 +25,11 @@ export default function HelpPage() {
         <p className="text-gray-600">課題を設問ごとに共有して、教室が違う友達にも質問できるアプリです。</p>
       </div>
 
-      <section className="card">
-        <h2 className="mb-3 font-bold">はじめかた</h2>
+      <Section title="はじめかた">
         <ol className="flex flex-col gap-4">
           {steps.map(([t, d], i) => (
             <li key={t} className="flex gap-3">
-              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-indigo-600 text-sm font-bold text-white">{i + 1}</span>
+              <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-indigo-200 text-sm font-bold text-indigo-900">{i + 1}</span>
               <div>
                 <p className="font-semibold">{t}</p>
                 <p className="text-sm text-gray-600">{d}</p>
@@ -37,21 +37,19 @@ export default function HelpPage() {
             </li>
           ))}
         </ol>
-      </section>
+      </Section>
 
-      <section className="card">
-        <h2 className="mb-3 font-bold">画面の見かた</h2>
+      <Section title="画面の見かた">
         <ul className="flex flex-col gap-2 text-sm text-gray-700">
-          <li><b>最新順</b> … 新しくアップロードされた課題が上に並びます(ふだんはこれ)。</li>
-          <li><b>授業別</b> … 授業ごとに絞り込めます。</li>
-          <li><b>提出期限順</b> … 期限が近い課題から並びます。赤い日付は、まだ期限前です。</li>
-          <li><b>コメント 数字</b> … その設問に付いた質問・回答・コメントの数です。</li>
-          <li><b>完了・解決済み</b> … あなたが完了にした課題、または解決済みの設問です。</li>
+          <li><b>最新順</b>：新しくアップロードされた課題が上に並びます(ふだんはこれ)。</li>
+          <li><b>授業別</b>：授業ごとに絞り込めます。</li>
+          <li><b>提出期限順</b>：期限が近い課題から並びます。赤い日付は、まだ期限前です。</li>
+          <li><b>コメント 数字</b>：その設問に付いた質問・回答・コメントの数です。</li>
+          <li><b>完了・解決済み</b>：あなたが完了にした課題、または解決済みの設問です。</li>
         </ul>
-      </section>
+      </Section>
 
-      <section className="card">
-        <h2 className="mb-3 font-bold">よくある質問</h2>
+      <Section title="よくある質問">
         <dl className="flex flex-col gap-4">
           {faq.map(([q, a]) => (
             <div key={q}>
@@ -60,7 +58,7 @@ export default function HelpPage() {
             </div>
           ))}
         </dl>
-      </section>
+      </Section>
 
       <p className="text-center text-sm"><Link href="/" className="text-indigo-700 underline">ホームに戻る</Link></p>
     </main>

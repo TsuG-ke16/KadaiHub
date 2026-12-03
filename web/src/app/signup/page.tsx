@@ -51,7 +51,7 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="mx-auto mt-10 flex max-w-sm flex-col gap-5">
+    <main className="mx-auto mt-10 flex max-w-sm flex-col gap-6">
       <div className="text-center">
         <h1 className="text-2xl font-bold">アカウントを作る</h1>
         <p className="mt-1 text-sm text-gray-600">登録は無料です。友達から聞いた招待コードで、グループに入れます。</p>

@@ -49,7 +49,7 @@ export default async function GroupPage({ params, searchParams }: Props) {
   const code = invite?.[0]?.code;
 
   return (
-    <main className="flex flex-col gap-5">
+    <main className="flex flex-col gap-6">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <Link href="/" className="text-sm text-gray-500 hover:text-indigo-700">← グループ一覧</Link>
@@ -86,7 +86,7 @@ export default async function GroupPage({ params, searchParams }: Props) {
 
       <nav className="flex gap-2 text-sm" aria-label="表示の切り替え">
         {VIEWS.map(([v, label]) => (
-          <Link key={v} href={`/g/${groupId}?view=${v}`} className={`chip ${view === v ? "border-indigo-600 bg-indigo-600 text-white" : "border-gray-300 bg-white hover:border-indigo-400"}`}>{label}</Link>
+          <Link key={v} href={`/g/${groupId}?view=${v}`} className={`chip ${view === v ? "border-indigo-300 bg-indigo-200 font-semibold text-indigo-900" : "border-gray-300 bg-white hover:border-indigo-400"}`}>{label}</Link>
         ))}
       </nav>
 

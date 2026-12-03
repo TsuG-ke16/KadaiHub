@@ -1,10 +1,11 @@
 import Link from "next/link";
+import Section from "@/components/section";
 import { ChatIcon, ClockIcon, DownloadIcon, FileIcon, UsersIcon } from "./icons";
 
 // ログイン前の紹介ページ。何のサービスかを、最初の画面で伝える
 export default function Landing() {
   return (
-    <main className="flex flex-col gap-14 py-6">
+    <main className="flex flex-col gap-10 py-6">
       <section className="grid items-center gap-8 md:grid-cols-2">
         <div>
           <h1 className="text-2xl font-bold leading-tight sm:text-3xl">課題を、設問ごとに。<br />教室が違っても、聞き合える。</h1>
@@ -19,11 +20,11 @@ export default function Landing() {
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-bold">できること</h2>
+        <h2 className="section-title mb-2">できること</h2>
         <ul className="grid gap-4 sm:grid-cols-2">
           {FEATURES.map(({ Icon, title, text }) => (
             <li key={title} className="card flex gap-3">
-              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-indigo-50 text-indigo-700"><Icon size={20} /></span>
+              <span className="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-indigo-50 text-indigo-800"><Icon size={20} /></span>
               <span><b className="block">{title}</b><span className="text-sm text-gray-600">{text}</span></span>
             </li>
           ))}
@@ -31,11 +32,11 @@ export default function Landing() {
       </section>
 
       <section>
-        <h2 className="mb-4 text-xl font-bold">使い方は3ステップ</h2>
+        <h2 className="section-title mb-2">使い方は3ステップ</h2>
         <ol className="grid gap-4 sm:grid-cols-3">
           {STEPS.map((s, i) => (
             <li key={s.title} className="card">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-indigo-600 text-sm font-bold text-white">{i + 1}</span>
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-indigo-200 text-sm font-bold text-indigo-900">{i + 1}</span>
               <b className="mt-2 block">{s.title}</b>
               <p className="text-sm text-gray-600">{s.text}</p>
             </li>
@@ -43,13 +44,12 @@ export default function Landing() {
         </ol>
       </section>
 
-      <section className="card flex flex-wrap items-center justify-between gap-4 !p-6">
+      <Section title={<><DownloadIcon />Windows 用アプリもあります</>} className="flex flex-wrap items-center justify-between gap-4 !p-6">
         <div>
-          <h2 className="flex items-center gap-1.5 font-bold"><DownloadIcon />Windows 用アプリもあります</h2>
-          <p className="mt-1 text-sm text-gray-600">Ctrl+Alt+K ですぐ起動でき、閉じてもトレイに常駐して、新しい課題や返信を通知します。スマホでは、ホーム画面に追加すると通知を受け取れます。</p>
+          <p className="text-sm text-gray-600">Ctrl+Alt+K ですぐ起動でき、閉じてもトレイに常駐して、新しい課題や返信を通知します。スマホでは、ホーム画面に追加すると通知を受け取れます。</p>
         </div>
         <Link href="/signup" className="btn-primary">はじめる</Link>
-      </section>
+      </Section>
     </main>
   );
 }

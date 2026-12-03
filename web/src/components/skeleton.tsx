@@ -5,7 +5,7 @@ export function Bar({ w = "w-full", h = "h-4" }: { w?: string; h?: string }) {
 
 export default function PageSkeleton({ rows = 4 }: { rows?: number }) {
   return (
-    <main className="flex flex-col gap-4" role="status" aria-label="読み込み中">
+    <main className="flex flex-col gap-6" role="status" aria-label="読み込み中">
       <Bar w="w-1/3" h="h-7" />
       <Bar w="w-1/2" />
       <div className="flex flex-col gap-3 pt-2">

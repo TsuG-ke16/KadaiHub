@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Section from "@/components/section";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
@@ -26,22 +27,16 @@ export default function GroupForms() {
 
   return (
     <section className="grid gap-4 sm:grid-cols-2">
-      <form onSubmit={join} className="card flex flex-col gap-3">
-        <div>
-          <h2 className="font-bold">招待コードで参加</h2>
-          <p className="hint">友達から教えてもらった10文字のコードを入れてください。</p>
-        </div>
+      <Section title="招待コードで参加" className="flex flex-col gap-3"><form onSubmit={join} className="flex flex-col gap-3">
+        <p className="hint !mt-0">友達から教えてもらった10文字のコードを入れてください。</p>
         <input className="input font-mono uppercase tracking-widest" placeholder="例: AB3D5FGH7K" value={code} required onChange={(e) => setCode(e.target.value)} />
         <button className="btn-primary">参加する</button>
-      </form>
-      <form onSubmit={create} className="card flex flex-col gap-3">
-        <div>
-          <h2 className="font-bold">グループを作る</h2>
-          <p className="hint">学科やクラスなど、課題を共有したい人の集まりです。作ると招待コードが出ます。</p>
-        </div>
+      </form></Section>
+      <Section title="グループを作る" className="flex flex-col gap-3"><form onSubmit={create} className="flex flex-col gap-3">
+        <p className="hint !mt-0">学科やクラスなど、課題を共有したい人の集まりです。作ると招待コードが出ます。</p>
         <input className="input" placeholder="例: 2年 情報科" value={name} required maxLength={60} onChange={(e) => setName(e.target.value)} />
         <button className="btn">グループを作成</button>
-      </form>
+      </form></Section>
       {msg && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700 sm:col-span-2">{msg}</p>}
     </section>
   );

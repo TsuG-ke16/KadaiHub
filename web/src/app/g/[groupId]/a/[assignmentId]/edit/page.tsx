@@ -14,7 +14,7 @@ export default async function EditPage({ params }: { params: Promise<{ groupId: 
   if (a.uploaded_by !== uid && ownerId !== uid) redirect(`/g/${groupId}/a/${assignmentId}`);
   const { data: courses } = await supabase.from("courses").select("id,name").eq("group_id", groupId).eq("archived", false).order("created_at");
   return (
-    <main className="flex flex-col gap-5">
+    <main className="flex flex-col gap-6">
       <header>
         <Link href={`/g/${groupId}/a/${assignmentId}`} className="text-sm text-gray-500 hover:text-indigo-700">← 課題に戻る</Link>
         <h1 className="text-2xl font-bold">課題を編集</h1>

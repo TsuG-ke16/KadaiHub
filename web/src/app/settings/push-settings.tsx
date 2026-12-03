@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import Section from "@/components/section";
 import { detectDesktop, noopSubscribe } from "@/lib/desktop";
 import { VAPID_PUBLIC_KEY, currentSubscription, disablePush, enablePush, pushSupported } from "@/lib/push-client";
 import { DownloadIcon, PhoneIcon } from "@/components/icons";
@@ -33,9 +34,8 @@ export default function PushSettings() {
   }
 
   return (
-    <section className="card flex flex-col gap-3">
+    <Section title={<><PhoneIcon />スマホ・ブラウザへのプッシュ通知</>} className="flex flex-col gap-3">
       <div>
-        <h2 className="flex items-center gap-1.5 font-bold"><PhoneIcon />スマホ・ブラウザへのプッシュ通知</h2>
         <p className="hint">アプリやブラウザを閉じていても、新しい課題や返信をスマホ・PCに通知します。通知の範囲は、上の「デスクトップ通知」の設定に従います。</p>
       </div>
       {supported ? (
@@ -56,6 +56,6 @@ export default function PushSettings() {
         </ul>
       </details>
       {msg && <p className="rounded-md bg-red-50 p-2 text-sm text-red-700">{msg}</p>}
-    </section>
+    </Section>
   );
 }

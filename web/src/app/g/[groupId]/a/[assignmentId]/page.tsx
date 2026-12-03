@@ -27,7 +27,7 @@ export default async function AssignmentPage({ params }: { params: Promise<{ gro
   counts?.forEach((p) => p.kind !== "ai" && n.set(p.question_id, (n.get(p.question_id) ?? 0) + 1));
 
   return (
-    <main className="flex flex-col gap-4">
+    <main className="flex flex-col gap-6">
       <Link href={`/g/${groupId}`} className="text-sm text-gray-500 hover:text-indigo-700">← 一覧</Link>
       <div>
         {course && <p className="flex items-center gap-1.5 text-sm text-gray-600"><span className="h-2.5 w-2.5 rounded-full" style={{ background: course.color }} />{course.name}</p>}

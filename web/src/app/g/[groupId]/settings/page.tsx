@@ -16,7 +16,7 @@ export default async function SettingsPage({ params }: { params: Promise<{ group
   const list = ids.map((userId) => ({ userId, nickname: names.get(userId) ?? "(名前なし)" }));
 
   return (
-    <main className="flex flex-col gap-5">
+    <main className="flex flex-col gap-6">
       <header>
         <Link href={`/g/${groupId}`} className="text-sm text-gray-500 hover:text-indigo-700">← {group.name}</Link>
         <h1 className="text-2xl font-bold">グループの管理</h1>
