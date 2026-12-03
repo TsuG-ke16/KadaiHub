@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import { createClient, getClaims } from "@/lib/supabase/server";
 import Landing from "@/components/landing";
 import GroupForms from "./group-forms";
@@ -18,6 +20,10 @@ export default async function Home() {
   const supabase = await createClient();
   const uid = (await getClaims(supabase))?.id;
   if (!uid) return <Landing />; // ログイン前は、サービスの紹介を見せる
+
+  // 招待リンクから来て、ログインしたばかりなら、参加の確認画面へ戻す
+  const pending = (await cookies()).get("kh_join")?.value;
+  if (pending && /^[A-Z0-9]{4,20}$/.test(pending)) redirect(`/join/${pending}`);
 
   // 順番待ちにせず、同時に取得する。期限が近い(7日以内、または直近で過ぎた)未完了の課題も出す
   const now = currentTime();

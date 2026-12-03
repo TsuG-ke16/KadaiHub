@@ -7,7 +7,7 @@ export default function CopyButton({ text, label = "コピー" }: { text: string
     <button
       className="btn !px-2 !py-1 text-xs"
       onClick={async () => {
-        await navigator.clipboard.writeText(text);
+        await navigator.clipboard.writeText(text.startsWith("/") ? location.origin + text : text);
         setDone(true);
         setTimeout(() => setDone(false), 1500);
       }}

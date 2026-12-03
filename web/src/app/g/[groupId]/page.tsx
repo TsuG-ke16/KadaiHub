@@ -71,6 +71,7 @@ export default async function GroupPage({ params, searchParams }: Props) {
           <div className="flex items-center gap-2">
             <code className="rounded-md bg-gray-100 px-3 py-1.5 font-mono text-lg font-bold tracking-widest">{code}</code>
             <CopyButton text={code} />
+            <CopyButton text={`/join/${code}`} label="招待リンクをコピー" />
           </div>
         </div>
       )}
